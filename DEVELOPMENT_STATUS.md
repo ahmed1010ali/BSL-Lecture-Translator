@@ -731,6 +731,10 @@ authorised explicitly; original-media rights remain blocked. Stop after the curr
   `.git`; scoped approved commands resolved those failures. Tracked-file review found
   no media/model binaries or actual credentials in the checked secret patterns; the
   credential-shaped URL hit is a test fixture. This is a scoped scan, not a full audit.
+- Validation: 396 Python tests and 34 frontend tests passed; Ruff, `pip check`, Django
+  system checks, frontend build and `git diff --check` passed. Vite retained its existing
+  bundle-size warning. The merged history contains GitHub's original commit, and the
+  working tree is clean before recording these results. No infrastructure was changed.
 
 ## Environment and failed attempts
 
