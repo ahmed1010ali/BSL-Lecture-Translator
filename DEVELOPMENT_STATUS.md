@@ -719,6 +719,19 @@ long-video performance, institutional deployment or accessibility user evaluatio
 The original Phase 1 request stopped at foundation acceptance. Phase 2 was subsequently
 authorised explicitly; original-media rights remain blocked. Stop after the current Phase 2 scope.
 
+## GitHub repository repair (2026-12-10)
+
+- The project root had a local `master` commit but no remote; the accidental nested
+  `BSL-Lecture-Translator/` clone alone tracked GitHub's `main` (initial LICENSE commit).
+- Connect the root to `https://github.com/ahmed1010ali/BSL-Lecture-Translator.git`, merge
+  the existing GitHub history without force-pushing, and use `main` for subsequent work.
+- Remove the accidental nested gitlink from the index and ignore its directory while
+  preserving the local clone and all private data. No services or media workflows are needed.
+- Initial Git configuration/fetch attempts failed because the sandbox could not write
+  `.git`; scoped approved commands resolved those failures. Tracked-file review found
+  no media/model binaries or actual credentials in the checked secret patterns; the
+  credential-shaped URL hit is a test fixture. This is a scoped scan, not a full audit.
+
 ## Environment and failed attempts
 
 - Host Python 3.13.12 and Node 24.15.0 available. PowerShell blocks npm.ps1; npm.cmd works

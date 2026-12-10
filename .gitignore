@@ -66,3 +66,6 @@ consents/
 *.blend
 *.blend1
 .aws/
+
+# Preserve the accidental nested clone locally without tracking it as a submodule.
+/BSL-Lecture-Translator/
