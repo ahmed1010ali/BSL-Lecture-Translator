@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-06",
+  "technical_only": true,
+  "validated_bsl": false,
+  "gpu_used": false,
+  "cases": [
+    {
+      "case": "A — calibrated avatar",
+      "avatar_cache_key": "2e3d1863cacf0b8dbdd310eeb83d839effd777939006d0585948771ddf497bc2",
+      "metrics": {
+        "wall_seconds": 153.47130309200293,
+        "cpu_seconds": 390.23999999999995,
+        "peak_rss_bytes": 628805632,
+        "peak_directory_bytes": 154359369,
+        "gpu_utilisation_percent": null,
+        "gpu_reason": "CPU-only; no GPU device exposed",
+        "commands": 4,
+        "duration_ms": 10000,
+        "fps": 12,
+        "resolution": [
+          1280,
+          720
+        ],
+        "output_bytes": 2573052,
+        "video_frames": 120,
+        "full_decode": "passed"
+      },
+      "output": "artifacts\\studio\\avatar\\720-12\\2e3d1863cacf0b8dbdd310eeb83d839effd777939006d0585948771ddf497bc2\\avatar.mp4"
+    },
+    {
+      "case": "A — 1080p avatar",
+      "avatar_cache_key": "5b16a551c30aa6f96dbf6bc1ad9cc64ec2c2fb2c34c46b2a2bce3d6a3a9ff2bc",
+      "metrics": {
+        "wall_seconds": 154.99629645200184,
+        "cpu_seconds": 417.77000000000004,
+        "peak_rss_bytes": 717840384,
+        "peak_directory_bytes": 175746702,
+        "gpu_utilisation_percent": null,
+        "gpu_reason": "CPU-only; no GPU device exposed",
+        "commands": 4,
+        "duration_ms": 10000,
+        "fps": 6,
+        "resolution": [
+          1920,
+          1080
+        ],
+        "output_bytes": 3730581,
+        "video_frames": 60,
+        "full_decode": "passed"
+      },
+      "output": "artifacts\\studio\\avatar\\1080-6\\avatar.mp4"
+    },
+    {
+      "case": "B — one minute",
+      "render_id": "e42af530-ad21-4587-bbca-f344ab00c14b",
+      "config": {
+        "fps": 12,
+        "layout": "bottom-right",
+        "resolution": 720,
+        "avatar_size": 0.42,
+        "burn_captions": true,
+        "segment_seconds": 60
+      },
+      "metrics": {
+        "fps": 12,
+        "label": "TEST MOTION â NOT BSL",
+        "commands": 3,
+        "segments": 1,
+        "gpu_reason": "CPU-only; no GPU device exposed",
+        "resolution": [
+          1280,
+          720
+        ],
+        "cpu_seconds": 14.579999999999998,
+        "duration_ms": 60000,
+        "full_decode": "passed",
+        "output_bytes": 3361157,
+        "video_frames": 720,
+        "wall_seconds": 8.275163689992041,
+        "output_sha256": "e6d739b70b51e78300339f8bc5d981f1355ba65eb2638b1fb775417b443d49ac",
+        "peak_rss_bytes": 167448576,
+        "reused_segments": 0,
+        "timeline_error_ms": 0.0,
+        "audio_stream_count": 1,
+        "end_to_end_seconds": 9.49412335800298,
+        "audio_payload_sha256": "SHA256=2f33f0f065fdef3502cdc9ee9c808cd57587b691a63db41e1bf3a98432c3c98e",
+        "peak_directory_bytes": 6222431,
+        "audio_timing_verified": true,
+        "gpu_utilisation_percent": null,
+        "audio_max_timing_error_ms": 0.0,
+        "audio_packet_copy_verified": true,
+        "cpu_average_percent_one_core": 176.1898682153322
+      },
+      "generation": {
+        "generator": {
+          "version": "b893c19c7525946ddb8a1f9f6b031e4e4128e25dfc862411981b9e0c4ac5ad07",
+          "duration_seconds": 60,
+          "source_resolution": [
+            1280,
+            720
+          ],
+          "source_fps": 12,
+          "audio": "original generated sine; AAC 64k",
+          "no_human_participants": true
+        },
+        "sha256": "ca76170978f87523316dffcba5f35f97867fcd6d3d7a67f2d841f8896000ef18",
+        "metrics": {
+          "wall_seconds": 2.414853859001596,
+          "cpu_seconds": 4.66,
+          "peak_rss_bytes": 109228032,
+          "peak_directory_bytes": 1045450,
+          "gpu_utilisation_percent": null,
+          "gpu_reason": "CPU-only; no GPU device exposed",
+          "commands": 1
+        }
+      },
+      "output": "artifacts\\studio\\renders\\e42af530-ad21-4587-bbca-f344ab00c14b\\combined.mp4"
+    },
+    {
+      "case": "B — 1080p composition",
+      "render_id": "1b747b96-d4b2-40d3-a53e-d94ac580d670",
+      "config": {
+        "fps": 12,
+        "layout": "bottom-left",
+        "resolution": 1080,
+        "avatar_size": 0.42,
+        "burn_captions": true,
+        "segment_seconds": 60
+      },
+      "metrics": {
+        "fps": 12,
+        "label": "TEST MOTION â NOT BSL",
+        "commands": 3,
+        "segments": 1,
+        "gpu_reason": "CPU-only; no GPU device exposed",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "cpu_seconds": 27.700000000000003,
+        "duration_ms": 60000,
+        "full_decode": "passed",
+        "output_bytes": 6480834,
+        "video_frames": 720,
+        "wall_seconds": 13.925431494986697,
+        "output_sha256": "e6889ba34328e2df123e3ea6aad8f0e7cec99901f543c50c46d58b910c3e38da",
+        "peak_rss_bytes": 222097408,
+        "reused_segments": 1,
+        "timeline_error_ms": 0.0,
+        "audio_stream_count": 1,
+        "end_to_end_seconds": 3.1839100739962305,
+        "audio_payload_sha256": "SHA256=2f33f0f065fdef3502cdc9ee9c808cd57587b691a63db41e1bf3a98432c3c98e",
+        "peak_directory_bytes": 12461838,
+        "audio_timing_verified": true,
+        "gpu_utilisation_percent": null,
+        "audio_max_timing_error_ms": 0.0,
+        "audio_packet_copy_verified": true,
+        "cpu_average_percent_one_core": 198.91663687385412
+      },
+      "generation": {
+        "generator": {
+          "version": "b893c19c7525946ddb8a1f9f6b031e4e4128e25dfc862411981b9e0c4ac5ad07",
+          "duration_seconds": 60,
+          "source_resolution": [
+            1280,
+            720
+          ],
+          "source_fps": 12,
+          "audio": "original generated sine; AAC 64k",
+          "no_human_participants": true
+        },
+        "sha256": "ca76170978f87523316dffcba5f35f97867fcd6d3d7a67f2d841f8896000ef18",
+        "metrics": {
+          "wall_seconds": 2.414853859001596,
+          "cpu_seconds": 4.66,
+          "peak_rss_bytes": 109228032,
+          "peak_directory_bytes": 1045450,
+          "gpu_utilisation_percent": null,
+          "gpu_reason": "CPU-only; no GPU device exposed",
+          "commands": 1
+        }
+      },
+      "output": "artifacts\\studio\\renders\\1b747b96-d4b2-40d3-a53e-d94ac580d670\\combined.mp4"
+    },
+    {
+      "case": "C — private HTTP five minutes",
+      "render_id": "f143c6d5-23bd-4667-9f9d-035d8e13c21c",
+      "config": {
+        "fps": 12,
+        "layout": "bottom-left",
+        "resolution": 720,
+        "avatar_size": 0.38,
+        "burn_captions": true,
+        "segment_seconds": 60
+      },
+      "metrics": {
+        "fps": 12,
+        "label": "TEST MOTION – NOT BSL",
+        "commands": 7,
+        "segments": 5,
+        "gpu_reason": "CPU-only; no GPU device exposed",
+        "resolution": [
+          1280,
+          720
+        ],
+        "cpu_seconds": 69.97,
+        "duration_ms": 300000,
+        "full_decode": "passed",
+        "output_bytes": 15635312,
+        "video_frames": 3600,
+        "wall_seconds": 37.55477517799591,
+        "output_sha256": "f3f9906c9d09179436416c3dcd760d32260da2aa80664b4650e1b7d8e53dd9b5",
+        "peak_rss_bytes": 170188800,
+        "reused_segments": 2,
+        "timeline_error_ms": 0.0,
+        "audio_stream_count": 1,
+        "end_to_end_seconds": 25.78947451100248,
+        "audio_payload_sha256": "SHA256=11154509dba5c1ce00a3220c509b8a343ecbb668ebdb86937da7d3c861bfbe70",
+        "peak_directory_bytes": 28775569,
+        "audio_timing_verified": true,
+        "gpu_utilisation_percent": null,
+        "audio_max_timing_error_ms": 0.0,
+        "audio_packet_copy_verified": true,
+        "cpu_average_percent_one_core": 186.31452236997234
+      },
+      "cancelled_checkpoint": 2,
+      "checks": [
+        "real_private_http_upload",
+        "file_specific_rights",
+        "celery_probe",
+        "cue_mapping",
+        "anonymous_private_404",
+        "range_206",
+        "timeline_conflict_export_denied",
+        "real_running_task_cancel",
+        "same_job_retry_two_attempts",
+        "verified_checkpoint_reuse",
+        "original_audio_packet_hash"
+      ],
+      "attempts": 2,
+      "generation": {
+        "generator": {
+          "version": "b893c19c7525946ddb8a1f9f6b031e4e4128e25dfc862411981b9e0c4ac5ad07",
+          "duration_seconds": 300,
+          "source_resolution": [
+            1280,
+            720
+          ],
+          "source_fps": 12,
+          "audio": "original generated sine; AAC 64k",
+          "no_human_participants": true
+        },
+        "sha256": "3cb2c4cf4223ed19f2fb324b2fc41adbb6e566ae9728f6aeeb9e45318d4165ca",
+        "metrics": {
+          "wall_seconds": 10.467430027994851,
+          "cpu_seconds": 22.830000000000002,
+          "peak_rss_bytes": 110669824,
+          "peak_directory_bytes": 5219358,
+          "gpu_utilisation_percent": null,
+          "gpu_reason": "CPU-only; no GPU device exposed",
+          "commands": 1
+        }
+      },
+      "output": "artifacts/studio/renders/f143c6d5-23bd-4667-9f9d-035d8e13c21c/combined.mp4"
+    },
+    {
+      "case": "D — two hours",
+      "render_id": "b4846b83-2a65-401e-9da6-53b99c203ea1",
+      "config": {
+        "fps": 12,
+        "layout": "side-by-side",
+        "resolution": 720,
+        "avatar_size": 0.42,
+        "burn_captions": false,
+        "segment_seconds": 60
+      },
+      "metrics": {
+        "fps": 12,
+        "label": "TEST MOTION â NOT BSL",
+        "commands": 122,
+        "segments": 120,
+        "gpu_reason": "CPU-only; no GPU device exposed",
+        "resolution": [
+          1280,
+          720
+        ],
+        "cpu_seconds": 1510.8699999999997,
+        "duration_ms": 7200000,
+        "full_decode": "passed",
+        "output_bytes": 360155314,
+        "video_frames": 86400,
+        "wall_seconds": 734.403522006025,
+        "output_sha256": "9db6ca9dda7a84d0ca992e49f04bf60394ca6cab3a40a31d1d7b6e49974f7e6b",
+        "peak_rss_bytes": 194691072,
+        "reused_segments": 0,
+        "timeline_error_ms": 0.0,
+        "audio_stream_count": 1,
+        "end_to_end_seconds": 768.859499719998,
+        "audio_payload_sha256": "SHA256=f25114c19650c2dc78a9dac7ee69dffc4e309c28db06b28c12ab5cdfc3d1afec",
+        "peak_directory_bytes": 660368299,
+        "audio_timing_verified": true,
+        "gpu_utilisation_percent": null,
+        "audio_max_timing_error_ms": 0.0,
+        "audio_packet_copy_verified": true,
+        "cpu_average_percent_one_core": 205.72749921910162
+      },
+      "generation": {
+        "generator": {
+          "version": "b893c19c7525946ddb8a1f9f6b031e4e4128e25dfc862411981b9e0c4ac5ad07",
+          "duration_seconds": 7200,
+          "source_resolution": [
+            1280,
+            720
+          ],
+          "source_fps": 12,
+          "audio": "original generated sine; AAC 64k",
+          "no_human_participants": true
+        },
+        "sha256": "cff7c307212a81857cc150ef1164549ff618675b5ef8432af2fbe76ecdcbcb76",
+        "metrics": {
+          "wall_seconds": 245.5345278370005,
+          "cpu_seconds": 553.56,
+          "peak_rss_bytes": 136298496,
+          "peak_directory_bytes": 124867962,
+          "gpu_utilisation_percent": null,
+          "gpu_reason": "CPU-only; no GPU device exposed",
+          "commands": 1
+        }
+      },
+      "output": "artifacts\\studio\\renders\\b4846b83-2a65-401e-9da6-53b99c203ea1\\combined.mp4"
+    }
+  ],
+  "python_tests": 140,
+  "frontend_tests": 21,
+  "limitations": [
+    "Synthetic low-entropy lecture; reused ten-second animation, not two hours of Blender/BSL generation",
+    "CPU/RSS sampled every 200ms for media processes, not whole-machine peak",
+    "Cancelled uncommitted work is excluded from checkpoint-accumulated work totals",
+    "No available Ollama model or qualified BSL evaluation",
+    "Live browser visual inspection blocked; component/HTTP tests and rendered-frame inspection passed"
+  ]
+}

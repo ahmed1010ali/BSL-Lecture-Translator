@@ -1,0 +1,73 @@
+{
+  "audit_date": "2026-12-05",
+  "repositories": [
+    {
+      "repository": "genai-asl-avatar-generator",
+      "commit": "4e94f3fc8ceb417d669b5a07727b428e86fe6f18",
+      "origin": "https://github.com/aws-samples/genai-asl-avatar-generator.git",
+      "working_tree_status": "",
+      "source_sha256": {
+        "README.md": "59a6007facdb4a4c7500d92d1715a7c4e9047570d3672073f27b1ff0e7e16123",
+        "LICENSE": "63189df49c38c40470bea853401adf9a49bd6196ca2ba4371066e0252c100b29",
+        "dataprep/requirements.txt": "51f23688b623e464a7c7e9bccf6c5172cda0b857feb8f4adf5e27cf0d64cfa0c",
+        "dataprep/env_setup.cmd": "1c6fca9b4bc9abc1b6517a322d49c02c698883c9413645347dee2ec8c0bec208",
+        "dataprep/create_pose_videos.py": "ffc713ab0c8f8d3f1022c754efdd7ca763f45b9f437eea3597823a1b5fd9378b",
+        "backend/functions/gloss2pose/app.py": "9ce5ab4ff588abfcd4c1b92148bfdc6c2f9734b34a62657d6c4df49d43ac2686"
+      }
+    },
+    {
+      "repository": "bsldict",
+      "commit": "8629693ae210062a7cdb41373123ba2ca4e5d856",
+      "origin": "https://github.com/gulvarol/bsldict.git",
+      "working_tree_status": "",
+      "source_sha256": {
+        "README.md": "85e780f060312ce796fb23e374c652790e663406333ac5c5cde8e68ecddc47c1",
+        "environment.yml": "962c4a304448e61258035fa98559436a35a97beca95bd17786244ddfae8f3143",
+        "bsldict/README.md": "4f9fc03b2d8d56e2614dc5d1dd0b915ae1081207711daba13d422c5a82d5e4bd",
+        "models/download_models.sh": "4fa909ac460f0c9a3aa6814a308a24aee76153a4e44a1c6c08b70b97cfbfcf38",
+        "demo/demo.py": "eee8ea3db2ff15ce4c753ad9d02d35c6a4d6895cbb01f54ff25c425de8af7f19"
+      }
+    },
+    {
+      "repository": "spoken-to-signed-translation",
+      "commit": "293490b751046de3628ae4fad801a1c7e8c84246",
+      "origin": "https://github.com/sign-language-processing/spoken-to-signed-translation.git",
+      "working_tree_status": "",
+      "source_sha256": {
+        "README.md": "b88484a38d1743c5128d0dbdfe7d9d1d5bec5ed29ef09ddc56a038651d6215df",
+        "LICENSE": "3ee316bcef355df622b0988ac41b5bdd2c1507284f5ce6e0b53f6f08cbf72934",
+        "pyproject.toml": "5c1d8a6aab0d5e1e5137ca72d3f517b3c9ac0166f256f503b9fe0ee8436380b8",
+        "spoken_to_signed/text_to_gloss/nmt.py": "c84d1556c7a9c9de8b248afa62fe64eb5fef976c0391e7929954ce4e8610da24",
+        "spoken_to_signed/pose_to_video/__init__.py": "441781ddbe4b105888d049e2a946731ae09f43ddc42580a9379169fd656b9e67"
+      }
+    },
+    {
+      "repository": "guidance-for-american-sign-language-3d-avatar-translator-on-aws",
+      "commit": "0d38310376db63d245c78e12cc1c6fa29832446b",
+      "origin": "https://github.com/aws-solutions-library-samples/guidance-for-american-sign-language-3d-avatar-translator-on-aws.git",
+      "working_tree_status": "",
+      "source_sha256": {
+        "README.md": "b2b0d571892e87ec5895a51fc106c1d1969167b1086670132e59a9e779f5dd43",
+        "LICENSE": "05cece217c0ff85f604b6cb5d1e74516a1e97241b6b064deb4f46e1206315ccb",
+        "source/layers/langchain-common-deps/requirements.txt": "dcdc7c48921bc32c8c60af8d4b89faf2803e40a7b38bb9141d0dbd0693684adf",
+        "source/functions/TranslationTrigger/TranslationTrigger.py": "b806fd692adf6668b92991ecafdb9936978b4f6ef62fd797507395623c01568e",
+        "source/ue/Source/ASLMetaHuman/Private/Core/ASLAlgorithms.cpp": "592bdb47d909fbdff4d99ab37c6075a34512242be473ae691cb06399ef9e50d1",
+        "source/ue/Source/ASLMetaHuman/Private/Utilities/UnrealAPI.cpp": "7b1c52f6ed56d5cc9d78b4e9bdb3ab86900685a3547006fcb87cd11eb25693ab"
+      }
+    },
+    {
+      "repository": "Kozha",
+      "commit": "ce93d533b24740879df1e84cbb5341dfa575fc1f",
+      "origin": "https://github.com/zhan-a/Kozha.git",
+      "working_tree_status": "",
+      "source_sha256": {
+        "README.md": "edebfa877f7cf7c164add798e2f34aac3c7b66692674ec4345ba6c837a667524",
+        "LICENSE": "8ef55e8720c181332064c1555ca7349b693f6b75ae84875c01c270cd972d8581",
+        "server/requirements.txt": "69180193dd35362e784e22defb7585a7368f47abba6c123c4665dd87f8a9eb53",
+        "server/server.py": "c7875232fd649788bb63c77c4eca4214ade484d7ee4a0b049b426bed2fd5cf92",
+        "backend/chat2hamnosys/README.md": "8f7de12457a9bbf73f25e6bd063e5f5a793be5688905cc52b0bd10267ba98dec",
+        "backend/chat2hamnosys/requirements.txt": "fa5ba1b35c6a817db6bdf608980a15e50a05903d3fdafa0c0f8a4f4e611ca6f9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+name: Foundation and dataset checks
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13.12'}
+      - run: pip install -r backend/requirements-dev.txt
+      - run: pip check
+      - run: ruff check .
+      - run: pytest
+      - run: python backend/manage.py check --settings=config.settings_test
+      - uses: actions/setup-node@v4
+        with: {node-version: '24.15.0', cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci
+        working-directory: frontend
+      - run: npm test
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create development environment
+        run: |
+          cp .env.example .env
+          python - <<'PY'
+          import pathlib, secrets
+          path = pathlib.Path('.env')
+          text = path.read_text().replace('replace-with-a-random-development-key-at-least-50-characters', secrets.token_urlsafe(48)).replace('replace-with-a-local-database-password', secrets.token_urlsafe(32))
+          path.write_text(text)
+          PY
+      - run: docker compose config --quiet
+      - run: docker compose up --build --wait --wait-timeout 180
+      - run: docker compose exec -T backend python - < scripts/smoke_stack.py
+      - name: Verify real worker outage is reported
+        run: |
+          trap 'docker compose start worker' EXIT
+          docker compose stop worker
+          docker compose exec -T backend python - <<'PY'
+          import json
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          try:
+              urlopen('http://127.0.0.1:8000/api/health/services/', timeout=10)
+              raise AssertionError('Stopped worker was reported healthy')
+          except HTTPError as error:
+              assert error.code == 503
+              data = json.load(error)
+              assert data['services']['worker']['status'] == 'unhealthy'
+              assert data['services']['redis']['status'] == 'healthy'
+          PY
+      - run: docker compose up --wait --wait-timeout 90
+      - run: docker compose exec -T backend python - < scripts/smoke_stack.py
+      - run: curl --fail http://127.0.0.1:5173/api/system/
+      - if: always()
+        run: docker compose logs --no-color --tail=60
+      - if: always()
+        run: docker compose down
+  metadata-converter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f research/metadata/Dockerfile -t bsl-metadata-audit:test .
+      - name: Restricted converter tests (synthetic input only)
+        run: docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 2g --tmpfs /tmp:rw,noexec,nosuid,size=64m --entrypoint python bsl-metadata-audit:test /audit/test_converter.py
+  synthetic-video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f research/video/Dockerfile -t bsl-video-test:ci .
+      - name: Compose and fully decode synthetic video (never BSL)
+        run: |
+          mkdir -p artifacts/technical-video
+          docker run --rm --user "$(id -u):$(id -g)" --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 1g --cpus 2 --pids-limit 128 --tmpfs /tmp:rw,noexec,nosuid,size=64m --mount "type=bind,source=$PWD/artifacts/technical-video,target=/output" bsl-video-test:ci

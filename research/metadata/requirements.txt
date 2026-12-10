@@ -1,0 +1,2 @@
+# Isolated audit converter only. Do not install in the Django runtime.
+numpy==2.5.5

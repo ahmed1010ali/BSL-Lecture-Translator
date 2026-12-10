@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.studio-shell { max-width: 1280px; margin: auto; padding: 32px 24px; }
+.studio-header { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.studio-header h1 { font-size: 2.2rem; font-weight: 650; margin: 12px 0; }
+.studio-shell h2 { font-size: 1.3rem; font-weight: 650; margin: 20px 0 12px; }
+.studio-shell p { margin: 10px 0; line-height: 1.6; }
+.studio-shell a { color: #11625d; text-decoration: underline; text-underline-offset: 3px; }
+.studio-notice { background: #e1efec; padding: 12px 18px; border-radius: 8px; }
+.studio-tabs, .studio-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 20px 0; }
+.studio-shell button { padding: 9px 14px; border: 1px solid #b9cfca; border-radius: 7px; background: white; color: #124b49; font-weight: 600; cursor: pointer; }
+.studio-shell button[aria-current] { background: #155c59; color: white; }
+.studio-shell button:disabled { opacity: .5; cursor: not-allowed; }
+.studio-shell label { display: flex; flex-direction: column; gap: 5px; font-size: .9rem; margin: 8px 0; }
+.studio-shell input:not([type="checkbox"]), .studio-shell select, .studio-shell textarea { padding: 8px; border: 1px solid #c5d1d6; border-radius: 6px; background: white; }
+.studio-shell textarea { width: 100%; font-family: ui-monospace, monospace; }
+.studio-shell pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; padding: 16px; background: #edf1f4; font-size: .8rem; }
+.studio-stage, .lecture-stage { aspect-ratio: 16/9; position: relative; overflow: hidden; border-radius: 12px; background: #17263a; }
+.avatar-canvas { width: 100%; height: 100%; position: relative; }
+.canvas-error { position: absolute; inset: 30%; color: white; }
+.technical-label { position: absolute; top: 12px; left: 12px; color: white; background: #111c; padding: 6px 10px; font-size: clamp(10px, 1.3vw, 18px); border-radius: 4px; pointer-events: none; }
+.lecture-stage > video { width: 100%; height: 100%; object-fit: contain; }
+.lecture-avatar { position: absolute; bottom: 3%; right: 2%; aspect-ratio: 16/9; }
+.layout-bottom-left .lecture-avatar { left: 2%; right: auto; }
+.layout-side-by-side > video { width: 50%; }
+.layout-side-by-side .lecture-avatar { top: 20%; bottom: auto; }
+.lecture-caption { position: absolute; bottom: 3%; left: 12%; right: 12%; padding: 8px 14px; color: white; background: #111c; text-align: center; white-space: pre-line; }
+.seek-label input { width: 100%; }
+.studio-card { background: white; border: 1px solid #d8e0e4; border-radius: 10px; padding: 20px; margin: 20px 0; }
+.studio-card video { width: 100%; max-height: 520px; margin: 12px 0; background: #17263a; }
+.studio-shell :focus-visible { outline: 3px solid #38a9a0; outline-offset: 3px; }
+
+.quality-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.quality-comparison section { min-width:0; background:#152337; padding:1rem; border-radius:.75rem; }
+.quality-comparison svg { width:100%; max-height:260px; background:#0d1726; }
+.quality-comparison pre { max-height:240px; overflow:auto; }
+.comparison-canvas { aspect-ratio:16/9; position:relative; }
+.comparison-canvas .avatar-canvas { width:100%; height:100%; }
+.studio-stage:fullscreen { width:100vw; height:100vh; background:#303845; }
+.avatar-workbench input[type=range] { max-width:100%; }
+@media(max-width:800px) { .quality-comparison {grid-template-columns:1fr;} }
+/* Capture overlays use the same displayed video rectangle as its native aspect ratio. */
+.capture-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.capture-grid section { min-width:0; }
+.capture-source { position:relative; background:#172333; }
+.capture-source video { display:block; width:100%; }
+.capture-overlay { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.capture-grid pre { max-height:24rem; overflow:auto; }
+@media(max-width:900px) { .capture-grid { grid-template-columns:1fr; } }
+
+.translation-page { max-width:1600px; margin:auto; padding:28px; color:#153a45; }
+.translation-page header { max-width:960px; margin-bottom:24px; }
+.research-warning { padding:14px 18px; border:2px solid #a46913; border-radius:8px; background:#fff2d8; color:#714100; font-weight:750; }
+.translation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:24px 0; align-items:start; }
+.translation-grid article, .translation-page > details { min-width:0; background:white; border:1px solid #cedbdd; border-radius:12px; padding:22px; }
+.translation-page label { display:flex; flex-direction:column; gap:6px; margin:12px 0; font-size:.95rem; }
+.translation-page label:has(input[type=checkbox]) { flex-direction:row; align-items:start; }
+.translation-page input:not([type=checkbox]), .translation-page textarea, .translation-page select { width:100%; padding:10px; border:1px solid #a8bcc3; border-radius:6px; background:#fff; color:#153a45; }
+.translation-page textarea { min-height:90px; resize:vertical; }
+.translation-page .json-editor { min-height:340px; font:13px/1.5 ui-monospace,monospace; }
+.translation-page button { padding:10px 14px; border:1px solid #82aaa4; border-radius:7px; margin:5px 8px 5px 0; background:#eef6f3; color:#164f49; font-weight:650; cursor:pointer; }
+.translation-page button:disabled { opacity:.5; cursor:not-allowed; }
+.translation-page pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#eef3f5; padding:16px; max-height:500px; overflow:auto; font-size:12px; }
+.translation-page table { width:100%; border-collapse:collapse; font-size:.85rem; }
+.translation-page th, .translation-page td { padding:10px; text-align:left; border-bottom:1px solid #d7e1e5; overflow-wrap:anywhere; }
+.translation-page .table-scroll { overflow:auto; max-height:500px; }
+.translation-page mark { background:#fff0c5; color:#614100; padding:1px 3px; }
+.translation-page :focus-visible { outline:3px solid #159c91; outline-offset:3px; }
+@media(max-width:950px) { .translation-grid { grid-template-columns:1fr; } .translation-page { padding:16px; } }

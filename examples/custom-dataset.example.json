@@ -1,0 +1,29 @@
+{
+  "provider": "custom",
+  "signed_language": "bfi",
+  "slug": "institution-pilot-v1",
+  "name": "Institution BSL pilot (unfilled template)",
+  "version": "v1",
+  "source_url": "https://institution.example/private-recording-register",
+  "provenance": {"note": "UNFILLED TEMPLATE; no real recording or permission is supplied"},
+  "records": [{
+    "id": "",
+    "title": "",
+    "english_meaning": "",
+    "bsl_gloss": "",
+    "context": "",
+    "variant": "",
+    "activity": "lexical",
+    "access": "institution_owned",
+    "source_page": "https://institution.example/private-recording-register",
+    "contributor_id": "",
+    "permission_reference": "",
+    "permission_scope": [],
+    "reviewer": "",
+    "reviewed_at": "",
+    "attribution": "",
+    "file": "",
+    "file_sha256": "",
+    "pilot": true
+  }]
+}

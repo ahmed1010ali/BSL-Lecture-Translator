@@ -1,0 +1,110 @@
+{
+  "providers": {
+    "missing": 2451,
+    "- Deafax": 138,
+    "- SignBSL": 3,
+    "- Sam Simon": 74,
+    "- Sign4Sport": 58,
+    "- Emyn Eildon": 1,
+    "- Sahera Khan": 1,
+    "- SignStation": 3856,
+    "- Tallis Deaf": 7,
+    "- Bob McCluskey": 52,
+    "- Georgia Grace": 44,
+    "- Karl O'Keeffe": 772,
+    "- Bobs Blackwell": 1,
+    "- Evelina London": 47,
+    "- Jessica Boland": 23,
+    "- Hair and Beauty": 73,
+    "- Nathaniel Corns": 1,
+    "- Nathanael Farley": 535,
+    "- Exeter Deaf Academy": 308,
+    "- QIA Dictionary of ICT": 1221,
+    "- Jessica Kellgren-Fozard": 8,
+    "- Scottish Sensory Centre": 1161,
+    "- Ben Fletcher - Tech Signs": 44,
+    "- Royal Association for Deaf": 27,
+    "- University of Wolverhampton": 2714,
+    "- Signs, Seeds and Woods Project": 15,
+    "- National Deaf Children's Society": 462,
+    "- Scottish Institute for Biotechnology Education": 25
+  },
+  "link_audit": {
+    "attempted": 10,
+    "checked": 10,
+    "unchecked": 14112,
+    "accessible": 10,
+    "broken": 0,
+    "statuses": {
+      "accessible": 10,
+      "unchecked": 14112
+    },
+    "scope": "Selected pilot HEAD requests only; policy blocks are not broken links; no video bodies requested."
+  },
+  "source_hosts": {
+    "media.signbsl.com": 12886,
+    "www.youtube-nocookie.com": 1077,
+    "www.ssc.education.ed.ac.uk": 159
+  },
+  "media_records": 14122,
+  "missing_fields": {
+    "region": 14122,
+    "signer": 14122,
+    "video_link_db": 0,
+    "source_site_db": 2451,
+    "upload_date_db": 1077,
+    "sign_text_orig_db": 100
+  },
+  "variant_caveat": "Exemplars and source version markers are measured. No regional or linguistically verified variant identity is inferred.",
+  "duration_seconds": {
+    "missing": 0,
+    "total_reported": 44543.14
+  },
+  "vocabulary_labels": 9283,
+  "source_url_formats": {
+    "http": 159,
+    "https": 12886,
+    "protocol_relative": 1077
+  },
+  "distinct_source_urls": 14122,
+  "duplicate_url_records": 0,
+  "exemplar_distribution": {
+    "1": 6582,
+    "2": 1495,
+    "3": 622,
+    "4": 315,
+    "5": 134,
+    "6": 65,
+    "7": 29,
+    "8": 12,
+    "9": 5,
+    "10": 2
+  },
+  "source_version_markers": {
+    "0": 13230,
+    "1": 710,
+    "2": 127,
+    "3": 38,
+    "4": 11,
+    "5": 4,
+    "6": 2
+  },
+  "duplicate_upstream_names": 0,
+  "labels_with_media_records": 9261,
+  "distinct_normalized_labels": 9147,
+  "labels_without_media_records": 22,
+  "labels_with_multiple_exemplars": 2679,
+  "normalized_label_collision_groups": 134,
+  "imported_entries": 9283,
+  "imported_exemplars": 14122,
+  "import_complete": true,
+  "import_cursor": 14122,
+  "pilot_entries": 100,
+  "pilot_media_references": 100,
+  "pilot_media_permitted_for_research": 0,
+  "verified_media_files": 0,
+  "byte_duplicate_files": null,
+  "audit_date": "2026-12-06",
+  "source_sha256": "3e07487a7d64c2ece8a1cfffdc2ff54dd879bb6db2bb79e4e5e00bb9e9b415dc",
+  "media_scope": "Metadata-only pilot; no original-video permissions supplied."
+}

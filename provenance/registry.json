@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-06",
+  "scope": "Phase 3 technical-only inventory. No human motion or linguistic publication clearance.",
+  "records": [
+    {
+      "id": "new-source",
+      "category": "source_code",
+      "source": "local workspace",
+      "version": "Phase 1",
+      "license": "owner decision pending",
+      "decision": "pending",
+      "production_render_allowed": false,
+      "evidence": [
+        "AGENTS.md",
+        "LICENSING.md"
+      ],
+      "parents": []
+    },
+    {
+      "id": "genasl-source",
+      "category": "source_code",
+      "source": "https://github.com/aws-samples/genai-asl-avatar-generator",
+      "version": "4e94f3fc8ceb417d669b5a07727b428e86fe6f18",
+      "license": "MIT-0 (source only)",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "references/genai-asl-avatar-generator/LICENSE"
+      ],
+      "parents": [],
+      "notes": "Audit only; ASL code not adopted."
+    },
+    {
+      "id": "bsldict-source",
+      "category": "source_code",
+      "source": "https://github.com/gulvarol/bsldict",
+      "version": "8629693ae210062a7cdb41373123ba2ca4e5d856",
+      "license": "unknown; no root LICENSE found",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "references/bsldict/README.md"
+      ],
+      "parents": []
+    },
+    {
+      "id": "spoken-source",
+      "category": "source_code",
+      "source": "https://github.com/sign-language-processing/spoken-to-signed-translation",
+      "version": "293490b751046de3628ae4fad801a1c7e8c84246",
+      "license": "MIT (source only)",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "references/spoken-to-signed-translation/LICENSE"
+      ],
+      "parents": [],
+      "notes": "Audit only; no BSL translator established."
+    },
+    {
+      "id": "aws-guidance-source",
+      "category": "source_code",
+      "source": "https://github.com/aws-solutions-library-samples/guidance-for-american-sign-language-3d-avatar-translator-on-aws",
+      "version": "0d38310376db63d245c78e12cc1c6fa29832446b",
+      "license": "MIT-0 (source only)",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "references/guidance-for-american-sign-language-3d-avatar-translator-on-aws/LICENSE"
+      ],
+      "parents": []
+    },
+    {
+      "id": "kozha-source",
+      "category": "source_code",
+      "source": "https://github.com/zhan-a/Kozha",
+      "version": "ce93d533b24740879df1e84cbb5341dfa575fc1f",
+      "license": "MIT (source only)",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "references/Kozha/LICENSE"
+      ],
+      "parents": []
+    },
+    {
+      "id": "bsldict-dataset",
+      "category": "dataset",
+      "signed_language": "bfi",
+      "source": "https://www.robots.ox.ac.uk/~vgg/research/bsldict/",
+      "version": "v1; source SHA-256 3e07487a7d64c2ece8a1cfffdc2ff54dd879bb6db2bb79e4e5e00bb9e9b415dc",
+      "license": "CC-BY-4.0 (published metadata only)",
+      "decision": "permitted",
+      "production_render_allowed": false,
+      "evidence": [
+        "https://www.robots.ox.ac.uk/~vgg/research/bsldict/license.txt",
+        "provenance/bsldict-source.json",
+        "DATASET_AUDIT.md"
+      ],
+      "parents": [],
+      "licence_scope": "metadata",
+      "notes": "Metadata research/education/commercial/adaptation use subject to CC attribution. Original-video uses remain unknown and blocked."
+    },
+    {
+      "id": "dictasign-bsl",
+      "category": "dataset",
+      "signed_language": "bfi",
+      "source": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/",
+      "version": "specific source files not acquired",
+      "license": "Kozha reports CC BY-NC-SA 3.0; file lineage and corpus/lexicon terms unresolved",
+      "decision": "pending",
+      "production_render_allowed": false,
+      "evidence": [
+        "references/Kozha/README.md",
+        "REFERENCE_AUDIT.md"
+      ],
+      "parents": []
+    },
+    {
+      "id": "original-videos",
+      "category": "original_video",
+      "source": "multiple underlying providers; no application acquisition",
+      "version": "none",
+      "license": "provider-specific rights and participant consent unresolved",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "REFERENCE_AUDIT.md"
+      ],
+      "parents": []
+    },
+    {
+      "id": "candidate-weights",
+      "category": "model_weights",
+      "source": "download declarations in audited repositories",
+      "version": "no weights acquired",
+      "license": "separate model and training-data terms unresolved",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "REFERENCE_AUDIT.md"
+      ],
+      "parents": []
+    },
+    {
+      "id": "motion-candidates",
+      "category": "motion_data",
+      "source": "future permitted reference media",
+      "version": "none extracted",
+      "license": "inherits source obligations; no permission established",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "LICENSING.md"
+      ],
+      "parents": [
+        "original-videos"
+      ]
+    },
+    {
+      "id": "avatar-candidates",
+      "category": "avatar_asset",
+      "source": "CWASA / Unreal MetaHuman candidates only",
+      "version": "not adopted",
+      "license": "separate CC BY-ND claim/vendor terms; authoritative use clearance pending",
+      "decision": "pending",
+      "production_render_allowed": false,
+      "evidence": [
+        "REFERENCE_AUDIT.md"
+      ],
+      "parents": []
+    },
+    {
+      "id": "font-candidates",
+      "category": "font_render_asset",
+      "source": "Kozha HamNoSys font pointer; application uses system fonts",
+      "version": "not adopted",
+      "license": "original IDGS terms unresolved",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "REFERENCE_AUDIT.md"
+      ],
+      "parents": []
+    },
+    {
+      "id": "dependencies",
+      "category": "dependency",
+      "source": "Python/npm registries and versioned container images",
+      "version": "lock files in this repository",
+      "license": "per-package terms; full transitive/image review pending",
+      "decision": "pending",
+      "production_render_allowed": false,
+      "evidence": [
+        "backend/requirements.txt",
+        "backend/requirements-dev.txt",
+        "frontend/package-lock.json",
+        "compose.yaml"
+      ],
+      "parents": []
+    },
+    {
+      "id": "bslcorpus-public-metadata",
+      "category": "dataset",
+      "source": "https://bslcorpusproject.org/cava/open-access-data/",
+      "version": "2026-12-06 bounded public metadata snapshot",
+      "license": "CC-BY-SA-4.0 (project public index metadata scope only)",
+      "decision": "allowed",
+      "production_render_allowed": false,
+      "evidence": [
+        "BSL_CORPUS_AUDIT.md",
+        "DATASET_PROVENANCE.json",
+        "PERMISSION_MATRIX.csv"
+      ],
+      "parents": [],
+      "notes": "9 session references, 20 candidate elicitation concepts, no original footage.",
+      "licence_scope": "metadata"
+    },
+    {
+      "id": "bslcorpus-open-media",
+      "category": "original_video",
+      "source": "https://bslcorpusproject.org/cava/",
+      "version": "Exact files/version unmatched",
+      "license": "Project BY-SA 4.0 conflicts with sampled BF1n legacy BY-NC-SA 2.0 UK record; participant scope unresolved",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "BSL_CORPUS_AUDIT.md",
+        "PERMISSION_MATRIX.csv"
+      ],
+      "parents": [
+        "bslcorpus-public-metadata"
+      ],
+      "notes": "No delivery links in 21 sampled catalogue records. No original videos or EAF files downloaded; restricted activities excluded."
+    },
+    {
+      "id": "institution-recordings",
+      "category": "original_video",
+      "source": "No recordings supplied",
+      "version": "Importer only",
+      "license": "Actual written institution/participant permission required",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "PHASE21_SETUP.md",
+        "examples/custom-dataset.example.json"
+      ],
+      "parents": [],
+      "notes": "Empty example is deliberately invalid. No consent or linguistic approval inferred."
+    },
+    {
+      "id": "signverse-metadata",
+      "category": "dataset",
+      "source": "https://huggingface.co/datasets/SignerX/SignVerse-2M",
+      "version": "0c7e956a8471acad3a9cebaeb66bb23bf5deaafa",
+      "license": "CC-BY-NC-4.0 (public metadata audit scope only)",
+      "licence_scope": "metadata",
+      "decision": "allowed",
+      "production_render_allowed": false,
+      "evidence": [
+        "SIGNVERSE_DATASET_AUDIT.md",
+        "provenance/signverse-audit.json",
+        "DATASET_PROVENANCE.json"
+      ],
+      "parents": [],
+      "notes": "1026 bfi source-video IDs; subtitle clip count unknown. No pose/caption payloads downloaded."
+    },
+    {
+      "id": "signverse-precomputed-motion",
+      "category": "motion_data",
+      "source": "https://huggingface.co/datasets/SignerX/SignVerse-2M",
+      "version": "0c7e956a8471acad3a9cebaeb66bb23bf5deaafa",
+      "license": "CC-BY-NC-4.0 derived publisher scope; inherited and participant rights unknown",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "PRECOMPUTED_MOTION_AUDIT.md",
+        "SIGNVERSE_DATASET_AUDIT.md",
+        "PERMISSION_MATRIX.csv"
+      ],
+      "parents": [
+        "signverse-metadata"
+      ],
+      "notes": "Zero human motion payloads downloaded/verified. Original/video rights not conveyed; mapping and schema conflicts remain."
+    },
+    {
+      "id": "quaternius-technical-avatar",
+      "category": "avatar_asset",
+      "source": "https://quaternius.com/packs/universalbasecharacters.html",
+      "version": "Universal Base Characters Standard free archive SHA256 fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40",
+      "license": "CC0-1.0 (generic fictional avatar only)",
+      "licence_scope": "avatar",
+      "decision": "allowed",
+      "production_render_allowed": false,
+      "technical_render_allowed": true,
+      "evidence": [
+        "AVATAR_ASSET_AUDIT.md",
+        "https://quaternius.com/packs/universalbasecharacters.html",
+        "Archive License_Standard.txt SHA256 0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e"
+      ],
+      "parents": [],
+      "notes": "Own synthetic joint exercises and technical expressions only. No dataset participant identity or human motion permission is inferred."
+    },
+    {
+      "id": "makehuman-educator-phase31",
+      "category": "avatar_asset",
+      "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "version": "MPFB v2.0.18 d0a32e57a7f915cb2f2b95410e2117648c7bbb7e; see avatar-phase31-sources.json for exact archive hashes",
+      "license": "CC0-1.0 core/system character assets; GPL3 addon code is separate",
+      "licence_scope": "avatar",
+      "decision": "allowed",
+      "production_render_allowed": false,
+      "technical_render_allowed": true,
+      "evidence": [
+        "AVATAR_LICENCE_REPORT.md",
+        "provenance/avatar-phase31-sources.json",
+        "https://github.com/makehumancommunity/mpfb2/blob/v2.0.18/LICENSE.ASSETS.md"
+      ],
+      "parents": [],
+      "notes": "Generic dressed educator, authored face targets and original synthetic motion only. No human signing/media/identity permission inferred; no linguistic approval."
+    },
+    {
+      "id": "phase51-hansard-video",
+      "category": "dataset",
+      "source": "https://zenodo.org/records/8159071",
+      "version": "Zenodo 8159071 v1.1",
+      "license": "Zenodo CC BY 4.0 conflicts with source audiovisual restrictions",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Dataset release is not source/performer clearance; commercial and manipulation terms require reconciliation No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-hansard-annotations",
+      "category": "dataset",
+      "source": "https://zenodo.org/records/8159071",
+      "version": "Zenodo 8159071 v1.1",
+      "license": "CC-BY-4.0 (English annotation/text scope only)",
+      "decision": "allowed",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Text analysis allowed with attribution; this is not paired BSL motion training clearance No operational media/motion/training permission is granted by this audit.",
+      "licence_scope": "metadata"
+    },
+    {
+      "id": "phase51-corpus-open",
+      "category": "dataset",
+      "source": "https://bslcorpusproject.org/cava/open-access-data/",
+      "version": "Public pages + 2026-12-09 catalogue snapshots; no versioned release identified",
+      "license": "CC BY-SA 4.0 project notice; exact file terms still unmatched",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Three new Birmingham lexical records say open, lack precise licence and file links; do not extrapolate BF1n conflict to all records No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-corpus-bf1n-legacy",
+      "category": "dataset",
+      "source": "https://bslcorpusproject.org/cava/open-access-data/",
+      "version": "alma9931460892404761 / prior pinned receipt",
+      "license": "BY-NC-SA 2.0 UK in item; BY-SA 4.0 on project page",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Commercial use unknown until applicable licence identified No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-corpus-restricted",
+      "category": "dataset",
+      "source": "https://bslcorpusproject.org/cava/",
+      "version": "Access-controlled collection; not acquired",
+      "license": "Separate end-user agreement",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "No restricted recordings or annotations fetched No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-bsldict",
+      "category": "dataset",
+      "source": "https://www.robots.ox.ac.uk/~vgg/research/bsldict/",
+      "version": "bsldict_v1.pkl; code 8629693ae210062a7cdb41373123ba2ca4e5d856",
+      "license": "CC BY 4.0 supplied metadata only",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Existing metadata retained; no linked human video/feature/motion promotion No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-bobsl",
+      "category": "dataset",
+      "source": "https://www.robots.ox.ac.uk/~vgg/data/bobsl/",
+      "version": "BOBSL v1.4 official page, 2026-12-09 snapshot",
+      "license": "BBC agreement; standard access excludes commercial organisations",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Published exclusion applies to this commercial project; do not access restricted derivative keypoints No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-banz",
+      "category": "dataset",
+      "source": "https://xins0909.github.io/BANZ-FS/docs/en/dataset-download",
+      "version": "4abee6d880dea128e4f30315ed4e40f379092169",
+      "license": "CC BY-NC-SA 4.0 in pinned dataset-download page",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Mixed Auslan/BSL/NZSL; exact BSL subset unverified; NC conflicts with intended use No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-signverse",
+      "category": "dataset",
+      "source": "https://huggingface.co/datasets/SignerX/SignVerse-2M",
+      "version": "0c7e956a8471acad3a9cebaeb66bb23bf5deaafa",
+      "license": "CC BY-NC 4.0 derived annotations, no original video rights",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Commercial use prohibited by published licence; reuse earlier same-revision inventory, not mixed-language shards No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-echo",
+      "category": "dataset",
+      "source": "https://hdl.handle.net/1839/00-0000-0000-0001-4892-C",
+      "version": "Handle 1839/00-0000-0000-0001-4892-C; BSL lexical 49AF-B",
+      "license": "Institutional compendium reports CC BY-NC-ND 3.0; item terms not fetched",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Archive TLS/delivery unresolved; reported NC/ND is not commercial motion clearance No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-signspark-data",
+      "category": "dataset",
+      "source": "https://huggingface.co/datasets/LionelLow/SignSparK_data",
+      "version": "9fe7e04ef59204c787cd6094c747f889efff6ba0",
+      "license": "Research/non-commercial with inherited corpus terms",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Public metadata only, no LMDB/SMPL-X/checkpoints; no dependency on author response No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-dictasign",
+      "category": "dataset",
+      "source": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/",
+      "version": "Public portal HTML SHA snapshots dated 2026-12-09; release revision unspecified",
+      "license": "No matched primary BSL file-level downstream licence obtained",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "BSL task/lexicon references visible; higher-resolution/stereo requires separate access; DGS/GSL isolated training set is not BSL No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-signbank",
+      "category": "dataset",
+      "source": "https://bslsignbank.ucl.ac.uk/about/faq/",
+      "version": "Current FAQ snapshot; no released data revision acquired",
+      "license": "Public non-commercial use; bulk downloads limited to funded collaborations",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Code licence does not license data; neutral lexical demonstrations omit contextual facial information No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-easier",
+      "category": "dataset",
+      "source": "https://www.fdr.uni-hamburg.de/record/14190",
+      "version": "4.0 / DOI 10.25592/uhhfdm.14190",
+      "license": "CC BY 4.0 for lexical metadata only",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Three named bfi TAB files; object storage currently UHH network/VPN only, TLS retrieval failed; no bypass No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-glasgow-radar",
+      "category": "dataset",
+      "source": "https://researchdata.gla.ac.uk/1350/",
+      "version": "DOI 10.5525/gla.researchdata.1350; last-modified 2023-03-06",
+      "license": "CC BY 4.0 data; CC BY-SA 4.0 README",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Real BSL-related data but radar Doppler, 15 classes, not articulated body/hands/face or sentence-paired motion No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-nvsign",
+      "category": "dataset",
+      "source": "https://cogvis-cvssp.github.io/papers/signrefine/",
+      "version": "Official project + arXiv 2609.08496v1; no downloadable release revision established",
+      "license": "Website/paper licence does not establish dataset/weight grant",
+      "decision": "unknown",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "New BSL research lead: rich annotations claimed; no linked executable/code/data download or applicable output licence established No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-signon",
+      "category": "dataset",
+      "source": "https://signon-project.eu/co-creation/data-collection/sl-recordings-bsl/",
+      "version": "Project collection pages; no BSL release pin acquired",
+      "license": "Collection consent/access does not establish general commercial release",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Open processing code is separate from recording rights; no verified downloadable parallel BSL release here No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-ssc",
+      "category": "dataset",
+      "source": "https://www.ssc.education.ed.ac.uk/BSL/environmenthome.html",
+      "version": "Current 2026-12-09 page snapshot; no bulk release identified",
+      "license": "Express Head-of-SSC permission required for use elsewhere",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Useful academic terminology/definitions; viewing educational website does not clear training or video reuse No operational media/motion/training permission is granted by this audit."
+    },
+    {
+      "id": "phase51-galt-asl",
+      "category": "dataset",
+      "source": "https://huggingface.co/datasets/StudioGaltMocap/sign-language-mocap-archive",
+      "version": "2026-12-01 advertised release, no acquisition",
+      "license": "CC0 claim; ASL modality/language mismatch",
+      "decision": "restricted",
+      "production_render_allowed": false,
+      "evidence": [
+        "OPEN_BSL_LICENSING_MATRIX.csv",
+        "OPEN_BSL_DATASET_INVENTORY.md",
+        "artifacts/translation/phase51/source-receipt.json"
+      ],
+      "parents": [],
+      "notes": "Excluded by language, not because open motion is unavailable No operational media/motion/training permission is granted by this audit."
+    }
+  ],
+  "phase51_audit": {
+    "date": "2026-12-09",
+    "matrix": "OPEN_BSL_LICENSING_MATRIX.csv",
+    "commercial_training_allowed": false,
+    "source_and_participant_gates_preserved": true
+  }
+}

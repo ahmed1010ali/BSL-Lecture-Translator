@@ -1,0 +1,25 @@
+{
+  "mpfb_tag": "v2.0.18",
+  "mpfb_commit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+  "asset_licence_evidence": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "downloads": [
+    {
+      "url": "https://codeload.github.com/makehumancommunity/mpfb2/zip/d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+      "file": "mpfb.zip",
+      "bytes": 45813741,
+      "sha256": "b50c69cea33cce250ca49d838079904da7fb84a21943f3cb7fc5a9bb3e0165f8"
+    },
+    {
+      "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "file": "system-assets-cc0.zip",
+      "bytes": 280737770,
+      "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+    },
+    {
+      "url": "https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz",
+      "file": "blender-4.5.3-linux-x64.tar.xz",
+      "bytes": 377397328,
+      "sha256": "975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845"
+    }
+  ]
+}

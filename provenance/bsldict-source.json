@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "dataset": "BSLDict",
+  "version": "v1",
+  "signed_language": "bfi",
+  "source_url": "https://www.robots.ox.ac.uk/~vgg/research/bsldict/data/bsldict_v1.pkl",
+  "source_sha256": "3e07487a7d64c2ece8a1cfffdc2ff54dd879bb6db2bb79e4e5e00bb9e9b415dc",
+  "source_bytes": 154466982,
+  "repository_revision": "8629693ae210062a7cdb41373123ba2ca4e5d856",
+  "top_level_keys": [
+    "words",
+    "words_to_id",
+    "videos",
+    "words_normalised"
+  ],
+  "video_keys": [
+    "word",
+    "word_id",
+    "alternative_ix",
+    "alternative_words",
+    "videos_original",
+    "videos_360h_25fps",
+    "letter_db",
+    "page_db",
+    "sign_cnt_db",
+    "sign_text_db",
+    "sign_link_db",
+    "version_cnt_db",
+    "how_to_db",
+    "see_also_db",
+    "similar_items_db",
+    "categories_db",
+    "within_this_cat_db",
+    "video_cnt_in_version_db",
+    "video_cnt_in_sign_db",
+    "sign_text_orig_db",
+    "video_link_db",
+    "source_site_db",
+    "download_method_db",
+    "upload_date_db",
+    "name",
+    "bbox_openpose",
+    "bbox",
+    "temp_interval",
+    "features",
+    "youtube_identifier_db"
+  ],
+  "feature_shapes": {
+    "i3d": {
+      "container": "list",
+      "count": 14122,
+      "first_item_shape": [
+        1024
+      ]
+    },
+    "mlp": {
+      "container": "list",
+      "count": 14122,
+      "first_item_shape": [
+        256
+      ]
+    }
+  },
+  "changes": "Removed feature arrays; converted columnar NumPy metadata to JSON records; non-finite values become null. No video content acquired.",
+  "audit_date": "2026-12-06",
+  "normalized_sha256": "8b292657f3a9e70222faac3d449d26dd5707123c4268e7bee2fe1f96cb58a25c",
+  "license_evidence": {
+    "url": "https://www.robots.ox.ac.uk/~vgg/research/bsldict/license.txt",
+    "sha256": "67eb931c56769329865b4450090877001b9219fea3419d59658c33ca22cef640"
+  },
+  "http_validator": {
+    "etag": "\"934faa6-5b65ee1bdb95b\"",
+    "last_modified": "Sun, 13 Dec 2020 21:05:14 GMT"
+  },
+  "scope": "Published metadata only; no original video or model weight downloads."
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSL Lecture Translator API reference</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;max-width:65rem;margin:3rem auto;padding:0 1.5rem;color:#172b42;background:#f8fafc}
+table{border-collapse:collapse;width:100%;background:white}th,td{padding:1rem;border:1px solid #cbd5e1;text-align:left}code,pre{background:#e2e8f0;padding:.15rem .3rem}pre{padding:1rem;overflow:auto}a{color:#0f6565}
+</style></head>
+<body>
+<a href="/">Back to dashboard (through frontend proxy)</a>
+<h1>Foundation API reference</h1>
+<p>Foundation diagnostics, dataset auditing and a Phase 3 technical studio. Synthetic animation is NOT BSL. Private lecture intake requires file-specific reviewed rights.</p>
+<p><a href="/api/openapi.json">OpenAPI 3.1 JSON schema</a></p>
+<table><caption>Read-only foundation endpoints. Health responses are never cached.</caption>
+<thead><tr><th>Path</th><th>Response</th><th>What it verifies</th></tr></thead>
+<tbody>
+<tr><td><code>/api/motion/synthetic/</code></td><td>200</td><td>Original geometric body/hand/face fixture, clearly NOT BSL.</td></tr>
+<tr><td><code>/api/motion/assets/</code> and <code>/api/motion/assets/{pk}/</code></td><td>200 / 403</td><td>Authenticated motion inspection, requiring separate motion, inherited-source, participant and contractual clearance. Native bytes are not claimed decoded.</td></tr>
+<tr><td><code>/api/catalogue/search/?q=address</code></td><td>200 / 403</td><td>At most 20 source English labels, with optional provider filter. No BSL translation or linguistic approval. Private institution records require authentication.</td></tr>
+<tr><td><a href="/api/catalogue/datasets/"><code>/api/catalogue/datasets/</code></a></td><td>200</td><td>Measured PostgreSQL catalogue/import/pilot/link counts and separate metadata/original-media permissions. An empty catalogue returns an empty list, not invented counts. <a href="/datasets">Dataset management page</a> through the frontend proxy.</td></tr>
+<tr><td><a href="/api/health/live/"><code>/api/health/live/</code></a></td><td>200</td><td>The Django HTTP process responds. Dependencies are not checked.</td></tr>
+<tr><td><a href="/api/health/ready/"><code>/api/health/ready/</code></a></td><td>200 / 503</td><td>A real database SELECT 1 and Redis PING. Fast container readiness.</td></tr>
+<tr><td><a href="/api/health/services/"><code>/api/health/services/</code></a></td><td>200 / 503</td><td>Backend, database, migrations, Redis, Channels round trip and an actual Celery task/result round trip. A failed dependency remains visible; unknown means it was not checked.</td></tr>
+<tr><td><a href="/api/system/"><code>/api/system/</code></a></td><td>200</td><td>Static application scope: phase 1, BSL (bfi), translation unavailable. This is not a health check.</td></tr>
+</tbody></table>
+<h2>Service check contract</h2>
+<h2>Technical studio</h2>
+<p><a href="/studio">Avatar Studio, Lecture Preview, Timeline Editor, Render Queue, Export Results and Translation Playground</a> use actual application records. GET <code>/api/studio/overview/</code> lists visible records, measured metrics and installed local models. Generic avatar files support <code>?format=mp4</code> and individual technical <code>?exercise=head</code> clips. No output is validated BSL.</p>
+<p>GET <code>/api/studio/session/</code> supplies a CSRF token; POST login/logout require the token and cookie. Private writes use authenticated sessions and <code>X-CSRFToken</code>. No default account/password is created. POST <code>/api/studio/lectures/upload/</code> accepts multipart <code>video</code>, <code>transcript</code>, <code>title</code>, plus <code>X-Recording-SHA256</code>. An operator must register the existing written file-specific grant before uploading. MP4 size defaults to 8 GiB, duration at most 180 minutes; timed VTT/SRT required. Current audio-copy path accepts AAC.</p>
+<p>GET/PATCH <code>/api/studio/lectures/{uuid}/</code> exposes cues, speaker context, timeline and conflicts. POST <code>/api/studio/renders/</code> accepts lecture_id, avatar_id and config (resolution 720/1080, fps 6–30, bottom-right/bottom-left/side-by-side, avatar_size 0.2–0.6, burn_captions boolean). No draft/gloss or publication mode is accepted as an animation asset. POST <code>/api/studio/renders/{uuid}/control/</code> accepts action cancel/resume. GET completed <code>video/</code> or <code>subtitles/</code> rechecks rights. Video routes implement byte ranges (206/416).</p>
+<p>GET/POST <code>/api/studio/research/</code> manages private unapproved records with source_sentence, start_ms, end_ms, context and optional installed local model. PATCH <code>/api/studio/research/{uuid}/</code> accepts reviewer_notes only. It cannot grant linguistic approval or drive exports. Full route/error documentation is in the OpenAPI schema.</p>
+<p>The service endpoint returns <code>status</code> (healthy or degraded), <code>checked_at</code> in UTC, and a <code>services</code> object. Each check contains <code>status</code> (healthy, unhealthy or unknown), an actionable <code>message</code> and <code>duration_ms</code>. The dashboard additionally fetches its own page to verify the frontend HTTP server.</p>
+<p>A real diagnostic task is submitted on each service check, expires after 5 seconds, and has a 2-second result wait. This endpoint is intended for a small local development dashboard, polling every 10 seconds; it is not a general-purpose public monitoring API. Liveness and readiness do not submit tasks.</p>
+<h2>Errors and request correlation</h2>
+<p>Every response has <code>X-Request-ID</code>. API errors are JSON, including unknown routes and unhandled API exceptions. Raw exception messages, credentials and stack traces are not returned. A service-health 503 uses the health snapshot contract instead of this error envelope.</p>
+<pre>{"error":{"code":"http_404","message":"API endpoint not found.","request_id":"generated-request-id"}}</pre>
+<h2>Access</h2>
+<p>Dataset statistics are metadata-only. An accessible URL is not permission to download, train on or derive motion from its video. Unknown and prohibited permissions deny use. Dataset imports and pilot operations are management commands or a private Celery task; no public permission-editing endpoint exists. Foundation <code>phase: 1</code> identifies the original diagnostic protocol; system active_phase is 3.</p>
+<p>Diagnostics and docs are public read-only in the loopback-bound stack. Studio private writes use authenticated sessions and CSRF. The diagnostic WebSocket at <code>/ws/system/</code> requires an authenticated session and allowed origin; it emits system status. Render checkpoints are obtained from the studio API. This prototype is not an institutional production deployment.</p>
+<h2>Private local capture (Phase 3.2)</h2>
+<p>Open <a href="/capture">Motion Capture Studio</a> through the frontend. Authenticated owners
+can GET/POST <code>/api/studio/capture/</code>, inspect or queue
+<code>/api/studio/capture/{uuid}/</code>, request cancellation at its <code>cancel/</code> endpoint
+and inspect <code>files/{kind}/</code>. Upload requires a reviewed exact-file grant and
+<code>X-Recording-SHA256</code>, MP4 and approved avatar ID, with a 128 MiB byte limit and
+isolated-worker validation of a maximum 60 seconds. No recording is sent to an external AI service.</p>
+<p>Extraction separately requires motion extraction, retargeting, derivatives, visualisation and
+participant clearance. <code>?download=1</code> additionally checks the applicable redistribution
+permissions. Missing/low-quality body observations produce <code>needs_review</code> with real
+observations, never an invented avatar. Options cover One Euro/no filter, cutoff, speed response,
+confidence threshold, bounded interpolation gaps and boundary blending. Raw observations remain
+separate. No authorised human test recording has been supplied; synthetic tests do not establish
+human tracking quality or BSL accuracy.</p>
+</body></html>

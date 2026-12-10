@@ -1,0 +1,231 @@
+name: bsl-lecture-translator
+
+x-backend: &backend
+  networks: [default, translation_internal]
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  env_file: .env
+  environment:
+    DATASET_STORAGE_ROOT: /data/catalogue
+    MEDIA_ASSET_ROOT: /data/media
+    STUDIO_ROOT: /data/studio
+    TRANSLATION_ROOT: /data/translation
+    TRANSLATION_LLM_URL: http://llm:8080
+  volumes:
+    - ./datasets/catalogue:/data/catalogue:ro
+    - catalogue_media:/data/media
+    - ./artifacts/studio:/data/studio
+    - ./artifacts/translation:/data/translation
+  init: true
+  restart: unless-stopped
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  llm:
+    profiles: [llm]
+    image: ghcr.io/ggml-org/llama.cpp@sha256:fd349ea1bebb5b2eb1e31987260d955261d6c9f2d72bf7768d7922e76f0dcb1a
+    networks: [translation_internal]
+    volumes:
+      - ./datasets/translation-models/phase40:/models:ro
+      - ./research/translation/start-llm.sh:/runtime/start-llm.sh:ro
+    entrypoint: [/bin/sh, /runtime/start-llm.sh]
+    command: ["-m", "/models/qwen2.5-0.5b-instruct-q4_k_m.gguf", "--alias", "qwen2.5-0.5b-phase40", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "4096", "--threads", "8", "--parallel", "1", "--n-predict", "384", "--n-gpu-layers", "0", "--no-webui", "--no-context-shift"]
+    cpus: 8
+    mem_limit: 4g
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    init: true
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://127.0.0.1:8080/health]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 90s
+    restart: unless-stopped
+  postgres:
+    networks: [default, capture_internal]
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  redis:
+    networks: [default, capture_internal]
+    image: redis:8.2.3-bookworm
+    command: [redis-server, --save, "", --appendonly, "no"]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    command: [python, manage.py, migrate, --noinput]
+    restart: "no"
+
+  backend:
+    <<: *backend
+    ports: ["127.0.0.1:${BACKEND_PORT:-8000}:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready/', timeout=8)"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  worker:
+    <<: *backend
+    command: [celery, -A, config, worker, --loglevel=INFO, --concurrency=2]
+    healthcheck:
+      test: [CMD, celery, -A, config, inspect, ping, --timeout=2]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 15s
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+    ports: ["127.0.0.1:${FRONTEND_PORT:-5173}:5173"]
+    depends_on:
+      backend: { condition: service_healthy }
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:5173/', {signal: AbortSignal.timeout(2000)}).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  studio_worker:
+    build:
+      context: .
+      dockerfile: research/studio/Dockerfile
+    image: bsl-studio:0.3
+    env_file: .env
+    environment:
+      STUDIO_ROOT: /data/studio
+      BLENDER_THREADS: "4"
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    volumes:
+      - ./artifacts/studio:/data/studio
+    cpus: 4
+    mem_limit: 3g
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: [CMD-SHELL, "celery -A config inspect ping -d celery@$${HOSTNAME} --timeout=2"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 20s
+
+  ollama:
+    image: ollama/ollama:0.13.2
+    profiles: [research]
+    volumes: [ollama_data:/root/.ollama]
+    restart: unless-stopped
+
+  avatar_quality:
+    profiles: [quality]
+    build:
+      context: .
+      dockerfile: research/phase31/Dockerfile
+      additional_contexts:
+        blender_dist: ./datasets/avatar-audit/phase31/blender-dist
+    image: bsl-avatar-quality:0.31
+    network_mode: none
+    env_file: .env
+    environment:
+      STUDIO_ROOT: /data/studio
+      BLENDER_PHASE31: /opt/blender/blender
+      DJANGO_SETTINGS_MODULE: config.settings
+    volumes:
+      - ./datasets/avatar-audit/phase31:/assets:ro
+      - ./artifacts/studio:/data/studio
+      - ./backend:/app:ro
+      - ./research/phase31:/quality-tools:ro
+    cpus: 8
+    mem_limit: 4g
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    restart: "no"
+
+  capture_worker:
+    profiles: [capture]
+    build:
+      context: .
+      dockerfile: research/phase32/Dockerfile
+    image: bsl-motion-capture:0.32
+    env_file: .env
+    environment:
+      STUDIO_ROOT: /data/studio
+      CAPTURE_MODEL_ROOT: /models
+      DJANGO_SETTINGS_MODULE: config.settings
+    volumes:
+      - ./artifacts/studio:/data/studio
+      - ./datasets/capture-models/phase32:/models:ro
+      - ./datasets/avatar-audit/phase31:/assets:ro
+      - ./backend:/app:ro
+      - ./research/phase32:/capture-tools:ro
+      - ./provenance/phase32-models.json:/model-pins.json:ro
+    networks: [capture_internal]
+    cpus: 8
+    mem_limit: 4g
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: [CMD-SHELL, "celery -A config inspect ping -d celery@$${HOSTNAME} --timeout=2"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 25s
+
+networks:
+  translation_internal:
+    internal: true
+  capture_internal:
+    internal: true
+
+volumes:
+  postgres_data:
+  ollama_data:
+  catalogue_media:

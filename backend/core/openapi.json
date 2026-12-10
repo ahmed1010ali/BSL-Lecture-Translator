@@ -1,0 +1,2248 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BSL Lecture Translator Technical Studio API",
+    "version": "0.4.0",
+    "description": "Foundation diagnostics, dataset auditing, licensed generic technical animation, authorised private lecture composition and unapproved local research drafts. Synthetic motion is NOT BSL; uncleared human motion and linguistic publication remain blocked. Private local capture, confidence-aware filtering and calibrated MakeHuman retargeting; authorised human acceptance pending. Private local translation proposals with versioned independent review, licensed text retrieval and no animation mapping."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current origin, including the frontend development proxy"
+    }
+  ],
+  "paths": {
+    "/api/health/live/": {
+      "get": {
+        "operationId": "liveness",
+        "summary": "Django process liveness",
+        "responses": {
+          "200": {
+            "description": "Django responded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "ok"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health/ready/": {
+      "get": {
+        "operationId": "readiness",
+        "summary": "Real database and Redis connectivity",
+        "responses": {
+          "200": {
+            "description": "Dependencies ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependency unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health/services/": {
+      "get": {
+        "operationId": "serviceHealth",
+        "summary": "Live service probes, migration state and Celery test task",
+        "description": "Submits a real expiring diagnostic task; poll no more frequently than every 10 seconds in normal use. Does not inspect Docker or require its socket.",
+        "responses": {
+          "200": {
+            "description": "Every check healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceHealth"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "One or more checks unhealthy or unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceHealth"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/system/": {
+      "get": {
+        "operationId": "systemStatus",
+        "summary": "Application scope and BSL identity (not service health)",
+        "responses": {
+          "200": {
+            "description": "Phase 1 identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "phase",
+                    "signed_language",
+                    "translation_available",
+                    "review_required",
+                    "message"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "phase": {
+                      "const": 1
+                    },
+                    "signed_language": {
+                      "const": "bfi"
+                    },
+                    "translation_available": {
+                      "const": false
+                    },
+                    "review_required": {
+                      "const": true
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalogue/datasets/": {
+      "get": {
+        "operationId": "datasetAudit",
+        "summary": "Real imported dataset counts and scope-specific licence decisions",
+        "description": "Read-only metadata audit. No original media files, local paths or import mutations are exposed. Empty databases return an empty list.",
+        "responses": {
+          "200": {
+            "description": "Current PostgreSQL catalogue audit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "active_phase",
+                    "datasets"
+                  ],
+                  "properties": {
+                    "active_phase": {
+                      "const": 2
+                    },
+                    "datasets": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DatasetAudit"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/catalogue/search/": {
+      "get": {
+        "summary": "Search source English metadata labels",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "provider",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bsldict",
+                "bslcorpus",
+                "custom"
+              ]
+            }
+          }
+        ],
+        "description": "Read only. At most 20 results. Private institution catalogues require authentication. No translation or linguistic approval is inferred.",
+        "responses": {
+          "200": {
+            "description": "Metadata results with linguistic_status not_validated"
+          },
+          "403": {
+            "description": "Metadata licence gate denied use"
+          }
+        }
+      }
+    },
+    "/api/motion/synthetic/": {
+      "get": {
+        "summary": "Original synthetic body/hand/face fixture; NOT BSL",
+        "responses": {
+          "200": {
+            "description": "Original synthetic body/hand/face fixture; NOT BSL"
+          },
+          "403": {
+            "description": "Authentication or permission denied"
+          }
+        }
+      }
+    },
+    "/api/motion/assets/": {
+      "get": {
+        "summary": "List authenticated, rights-cleared decoded motion assets",
+        "responses": {
+          "200": {
+            "description": "List authenticated, rights-cleared decoded motion assets"
+          },
+          "403": {
+            "description": "Authentication or permission denied"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/motion/assets/{pk}/": {
+      "get": {
+        "summary": "Inspect authorised BSL landmarks with live permission checks",
+        "responses": {
+          "200": {
+            "description": "Inspect authorised BSL landmarks with live permission checks"
+          },
+          "403": {
+            "description": "Authentication or permission denied"
+          },
+          "409": {
+            "description": "No verified landmark decoder output; native bytes are not displayable"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/studio/session/": {
+      "get": {
+        "summary": "Current session and CSRF token",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          }
+        }
+      }
+    },
+    "/api/studio/login/": {
+      "post": {
+        "summary": "Existing-account sign-in; CSRF protected",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "202": {
+            "description": "Durable asynchronous job queued"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Existing-account sign-in; CSRF protected",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/logout/": {
+      "post": {
+        "summary": "End session; CSRF protected",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "202": {
+            "description": "Durable asynchronous job queued"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "End session; CSRF protected",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/overview/": {
+      "get": {
+        "summary": "Actual visible studio records and measured performance; no validated BSL",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          }
+        }
+      }
+    },
+    "/api/studio/avatars/{pk}/file/": {
+      "get": {
+        "summary": "Verified generic avatar GLB, measured motion JSON or actual offline MP4; current avatar rights required",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "206": {
+            "description": "Requested byte range"
+          },
+          "416": {
+            "description": "Unsatisfiable or invalid byte range"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "glb",
+                "mp4",
+                "motion"
+              ],
+              "default": "glb"
+            },
+            "description": "motion requires a measured exercise key; no simulated missing output."
+          },
+          {
+            "name": "exercise",
+            "in": "query",
+            "description": "A key actually returned by overview.exercises; unrendered offline previews return 404.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/studio/lectures/upload/": {
+      "post": {
+        "summary": "Reviewed file-specific grant required before MP4 and VTT/SRT multipart intake; 8 GiB default, 180 minutes, AAC",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "202": {
+            "description": "Durable asynchronous job queued"
+          },
+          "413": {
+            "description": "Upload byte limit exceeded"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Reviewed file-specific grant required before MP4 and VTT/SRT multipart intake; 8 GiB default, 180 minutes, AAC",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "video",
+                  "transcript"
+                ],
+                "properties": {
+                  "video": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "transcript": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 240
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Recording-SHA256",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/studio/lectures/{pk}/": {
+      "get": {
+        "summary": "Private owner timeline and original cues/context; PATCH reports conflicts and locks during active jobs",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Private owner timeline and original cues/context; PATCH reports conflicts and locks during active jobs",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "202": {
+            "description": "Durable asynchronous job queued"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Private owner timeline and original cues/context; PATCH reports conflicts and locks during active jobs",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/lectures/{pk}/video/": {
+      "get": {
+        "summary": "Private recording or public own synthetic fixture, with byte ranges",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "206": {
+            "description": "Requested byte range"
+          },
+          "416": {
+            "description": "Unsatisfiable or invalid byte range"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/studio/renders/": {
+      "post": {
+        "summary": "Queue technical-only original synthetic animation; no gloss or linguistic publication mode",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "202": {
+            "description": "Durable asynchronous job queued"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Queue technical-only original synthetic animation; no gloss or linguistic publication mode",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/renders/{pk}/control/": {
+      "post": {
+        "summary": "Owner action cancel/resume; same input hashes and verified segment checkpoints",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "202": {
+            "description": "Durable asynchronous job queued"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Owner action cancel/resume; same input hashes and verified segment checkpoints",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/renders/{pk}/{kind}/": {
+      "get": {
+        "summary": "Completed technical video or subtitles; current owner, rights and integrity checks",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "206": {
+            "description": "Requested byte range"
+          },
+          "416": {
+            "description": "Unsatisfiable or invalid byte range"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "video",
+                "subtitles"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/studio/research/": {
+      "get": {
+        "summary": "Private source sentence/timestamps/context/model to unapproved provisional research record",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          }
+        }
+      },
+      "post": {
+        "summary": "Private source sentence/timestamps/context/model to unapproved provisional research record",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "202": {
+            "description": "Durable asynchronous job queued"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Private source sentence/timestamps/context/model to unapproved provisional research record",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/research/{pk}/": {
+      "patch": {
+        "summary": "Private reviewer_notes only; cannot grant qualified approval or export",
+        "tags": [
+          "Technical Studio - NOT BSL"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual record or verified file"
+          },
+          "400": {
+            "description": "Invalid configuration, input or timeline"
+          },
+          "403": {
+            "description": "Authentication, CSRF, ownership, rights or integrity denied"
+          },
+          "404": {
+            "description": "Missing or private record"
+          },
+          "409": {
+            "description": "Invalid transition, locked timeline or unfinished output"
+          },
+          "202": {
+            "description": "Durable asynchronous job queued"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Private reviewer_notes only; cannot grant qualified approval or export",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/capture/": {
+      "get": {
+        "summary": "List only current owner sessions; never substitute synthetic human capture",
+        "tags": [
+          "Private local capture - NOT VALIDATED BSL"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual owner-scoped record or hash-verified file"
+          },
+          "201": {
+            "description": "Private upload retained after exact grant/hash check"
+          },
+          "202": {
+            "description": "Capture task queued"
+          },
+          "400": {
+            "description": "Invalid capture input/options"
+          },
+          "403": {
+            "description": "Auth, CSRF, permission or integrity denied"
+          },
+          "404": {
+            "description": "Private/missing record or output"
+          },
+          "413": {
+            "description": "128 MiB capture limit exceeded"
+          }
+        }
+      },
+      "post": {
+        "summary": "Upload exact authorised local MP4; no transcript required; duration <=60 seconds checked by isolated worker",
+        "tags": [
+          "Private local capture - NOT VALIDATED BSL"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual owner-scoped record or hash-verified file"
+          },
+          "201": {
+            "description": "Private upload retained after exact grant/hash check"
+          },
+          "202": {
+            "description": "Capture task queued"
+          },
+          "400": {
+            "description": "Invalid capture input/options"
+          },
+          "403": {
+            "description": "Auth, CSRF, permission or integrity denied"
+          },
+          "404": {
+            "description": "Private/missing record or output"
+          },
+          "413": {
+            "description": "128 MiB capture limit exceeded"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Recording-SHA256",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "video",
+                  "avatar_id"
+                ],
+                "properties": {
+                  "video": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "avatar_id": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 240
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/capture/{pk}/": {
+      "parameters": [
+        {
+          "name": "pk",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Inspect actual capture status, measurements and private output URLs",
+        "tags": [
+          "Private local capture - NOT VALIDATED BSL"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual owner-scoped record or hash-verified file"
+          },
+          "201": {
+            "description": "Private upload retained after exact grant/hash check"
+          },
+          "202": {
+            "description": "Capture task queued"
+          },
+          "400": {
+            "description": "Invalid capture input/options"
+          },
+          "403": {
+            "description": "Auth, CSRF, permission or integrity denied"
+          },
+          "404": {
+            "description": "Private/missing record or output"
+          },
+          "413": {
+            "description": "128 MiB capture limit exceeded"
+          }
+        }
+      },
+      "post": {
+        "summary": "Queue local models, filtering, retargeting and rendering after renewed per-use permission checks",
+        "tags": [
+          "Private local capture - NOT VALIDATED BSL"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual owner-scoped record or hash-verified file"
+          },
+          "201": {
+            "description": "Private upload retained after exact grant/hash check"
+          },
+          "202": {
+            "description": "Capture task queued"
+          },
+          "400": {
+            "description": "Invalid capture input/options"
+          },
+          "403": {
+            "description": "Auth, CSRF, permission or integrity denied"
+          },
+          "404": {
+            "description": "Private/missing record or output"
+          },
+          "413": {
+            "description": "128 MiB capture limit exceeded"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "filter": {
+                        "enum": [
+                          "none",
+                          "one_euro"
+                        ]
+                      },
+                      "min_cutoff": {
+                        "type": "number",
+                        "minimum": 0.5,
+                        "maximum": 20
+                      },
+                      "beta": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 5
+                      },
+                      "confidence_threshold": {
+                        "type": "number",
+                        "minimum": 0.1,
+                        "maximum": 0.95
+                      },
+                      "max_gap_ms": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 200
+                      },
+                      "blend_ms": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 500
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/capture/{pk}/cancel/": {
+      "parameters": [
+        {
+          "name": "pk",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Request cooperative cancellation; incomplete outputs are not published",
+        "tags": [
+          "Private local capture - NOT VALIDATED BSL"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual owner-scoped record or hash-verified file"
+          },
+          "201": {
+            "description": "Private upload retained after exact grant/hash check"
+          },
+          "202": {
+            "description": "Capture task queued"
+          },
+          "400": {
+            "description": "Invalid capture input/options"
+          },
+          "403": {
+            "description": "Auth, CSRF, permission or integrity denied"
+          },
+          "404": {
+            "description": "Private/missing record or output"
+          },
+          "413": {
+            "description": "128 MiB capture limit exceeded"
+          }
+        }
+      }
+    },
+    "/api/studio/capture/{pk}/files/{kind}/": {
+      "parameters": [
+        {
+          "name": "pk",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "kind",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "download",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "description": "Separately checks motion, original-video and/or avatar redistribution"
+        }
+      ],
+      "get": {
+        "summary": "Owner-only source or real output; revoked permissions deny the next request; supports MP4/GLB ranges",
+        "tags": [
+          "Private local capture - NOT VALIDATED BSL"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual owner-scoped record or hash-verified file"
+          },
+          "201": {
+            "description": "Private upload retained after exact grant/hash check"
+          },
+          "202": {
+            "description": "Capture task queued"
+          },
+          "400": {
+            "description": "Invalid capture input/options"
+          },
+          "403": {
+            "description": "Auth, CSRF, permission or integrity denied"
+          },
+          "404": {
+            "description": "Private/missing record or output"
+          },
+          "413": {
+            "description": "128 MiB capture limit exceeded"
+          }
+        }
+      }
+    },
+    "/api/studio/translation/status/": {
+      "get": {
+        "operationId": "translationStatusGet",
+        "summary": "Actual local provider models, terminology and verified reviewers",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private research response"
+          },
+          "400": {
+            "description": "Invalid bounded input or protected fields"
+          },
+          "403": {
+            "description": "Authentication, CSRF, qualification or source permission denied"
+          },
+          "404": {
+            "description": "Private record not found"
+          },
+          "409": {
+            "description": "Stale revision or unavailable approved motion binding"
+          }
+        }
+      }
+    },
+    "/api/studio/translation/schema/": {
+      "get": {
+        "operationId": "translationSchemaGet",
+        "summary": "Research document JSON Schema 2020-12",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private research response"
+          },
+          "400": {
+            "description": "Invalid bounded input or protected fields"
+          },
+          "403": {
+            "description": "Authentication, CSRF, qualification or source permission denied"
+          },
+          "404": {
+            "description": "Private record not found"
+          },
+          "409": {
+            "description": "Stale revision or unavailable approved motion binding"
+          }
+        }
+      }
+    },
+    "/api/studio/translation/drafts/": {
+      "get": {
+        "operationId": "translationDraftsGet",
+        "summary": "List private records or create an unapproved local research draft",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private research response"
+          },
+          "400": {
+            "description": "Invalid bounded input or protected fields"
+          },
+          "403": {
+            "description": "Authentication, CSRF, qualification or source permission denied"
+          },
+          "404": {
+            "description": "Private record not found"
+          },
+          "409": {
+            "description": "Stale revision or unavailable approved motion binding"
+          }
+        }
+      },
+      "post": {
+        "operationId": "translationDraftsPost",
+        "summary": "List private records or create an unapproved local research draft",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private research response"
+          },
+          "400": {
+            "description": "Invalid bounded input or protected fields"
+          },
+          "403": {
+            "description": "Authentication, CSRF, qualification or source permission denied"
+          },
+          "404": {
+            "description": "Private record not found"
+          },
+          "409": {
+            "description": "Stale revision or unavailable approved motion binding"
+          },
+          "201": {
+            "description": "Unapproved draft and immutable first revision created"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/translation/drafts/{pk}/": {
+      "get": {
+        "operationId": "translationRevisionGet",
+        "summary": "Read history or append a revision, assignment or independent qualified decision",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private research response"
+          },
+          "400": {
+            "description": "Invalid bounded input or protected fields"
+          },
+          "403": {
+            "description": "Authentication, CSRF, qualification or source permission denied"
+          },
+          "404": {
+            "description": "Private record not found"
+          },
+          "409": {
+            "description": "Stale revision or unavailable approved motion binding"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "translationRevisionPatch",
+        "summary": "Read history or append a revision, assignment or independent qualified decision",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private research response"
+          },
+          "400": {
+            "description": "Invalid bounded input or protected fields"
+          },
+          "403": {
+            "description": "Authentication, CSRF, qualification or source permission denied"
+          },
+          "404": {
+            "description": "Private record not found"
+          },
+          "409": {
+            "description": "Stale revision or unavailable approved motion binding"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studio/translation/drafts/{pk}/export/{kind}/": {
+      "get": {
+        "operationId": "translationExportGet",
+        "summary": "Owner-only private JSON/CSV research export with live permissions",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private research response"
+          },
+          "400": {
+            "description": "Invalid bounded input or protected fields"
+          },
+          "403": {
+            "description": "Authentication, CSRF, qualification or source permission denied"
+          },
+          "404": {
+            "description": "Private record not found"
+          },
+          "409": {
+            "description": "Stale revision or unavailable approved motion binding"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/studio/translation/drafts/{pk}/mapping/": {
+      "get": {
+        "operationId": "translationMappingGet",
+        "summary": "Check qualified review and permitted motion binding; never enqueue a render",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private research response"
+          },
+          "400": {
+            "description": "Invalid bounded input or protected fields"
+          },
+          "403": {
+            "description": "Authentication, CSRF, qualification or source permission denied"
+          },
+          "404": {
+            "description": "Private record not found"
+          },
+          "409": {
+            "description": "Stale revision or unavailable approved motion binding"
+          }
+        },
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/studio/translation/dictionary/": {
+      "get": {
+        "operationId": "translationDictionaryGet",
+        "summary": "Actual permitted bfi English-label candidates; not a sentence translation",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private research response"
+          },
+          "400": {
+            "description": "Invalid bounded input or protected fields"
+          },
+          "403": {
+            "description": "Authentication, CSRF, qualification or source permission denied"
+          },
+          "404": {
+            "description": "Private record not found"
+          },
+          "409": {
+            "description": "Stale revision or unavailable approved motion binding"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        ]
+      }
+    },
+    "/api/studio/lectures/{lecture_id}/signing-tracks/": {
+      "get": {
+        "operationId": "signingTrack0_get",
+        "summary": "Independent signing-video attachments",
+        "parameters": [
+          {
+            "name": "lecture_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner-scoped result or video (206 for ranges)"
+          },
+          "202": {
+            "description": "Accepted by the media worker"
+          },
+          "400": {
+            "description": "Invalid source/manifest or timing conflicts"
+          },
+          "403": {
+            "description": "Authentication, CSRF, permission or review denied"
+          },
+          "404": {
+            "description": "Unavailable private recording"
+          },
+          "409": {
+            "description": "Stale revision or inputs not ready"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "signingTrack0_post",
+        "summary": "Independent signing-video attachments",
+        "parameters": [
+          {
+            "name": "lecture_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner-scoped result or video (206 for ranges)"
+          },
+          "202": {
+            "description": "Accepted by the media worker"
+          },
+          "400": {
+            "description": "Invalid source/manifest or timing conflicts"
+          },
+          "403": {
+            "description": "Authentication, CSRF, permission or review denied"
+          },
+          "404": {
+            "description": "Unavailable private recording"
+          },
+          "409": {
+            "description": "Stale revision or inputs not ready"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/studio/signing-tracks/{pk}/": {
+      "get": {
+        "operationId": "signingTrack1_get",
+        "summary": "Private source and reviewer assignment",
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner-scoped result or video (206 for ranges)"
+          },
+          "202": {
+            "description": "Accepted by the media worker"
+          },
+          "400": {
+            "description": "Invalid source/manifest or timing conflicts"
+          },
+          "403": {
+            "description": "Authentication, CSRF, permission or review denied"
+          },
+          "404": {
+            "description": "Unavailable private recording"
+          },
+          "409": {
+            "description": "Stale revision or inputs not ready"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "signingTrack1_patch",
+        "summary": "Private source and reviewer assignment",
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner-scoped result or video (206 for ranges)"
+          },
+          "202": {
+            "description": "Accepted by the media worker"
+          },
+          "400": {
+            "description": "Invalid source/manifest or timing conflicts"
+          },
+          "403": {
+            "description": "Authentication, CSRF, permission or review denied"
+          },
+          "404": {
+            "description": "Unavailable private recording"
+          },
+          "409": {
+            "description": "Stale revision or inputs not ready"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/studio/signing-tracks/{pk}/alignment/": {
+      "put": {
+        "operationId": "signingTrack2_put",
+        "summary": "Append immutable alignment revision",
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner-scoped result or video (206 for ranges)"
+          },
+          "202": {
+            "description": "Accepted by the media worker"
+          },
+          "400": {
+            "description": "Invalid source/manifest or timing conflicts"
+          },
+          "403": {
+            "description": "Authentication, CSRF, permission or review denied"
+          },
+          "404": {
+            "description": "Unavailable private recording"
+          },
+          "409": {
+            "description": "Stale revision or inputs not ready"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/studio/signing-tracks/{pk}/review/": {
+      "post": {
+        "operationId": "signingTrack3_post",
+        "summary": "Review exact video/alignment binding",
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner-scoped result or video (206 for ranges)"
+          },
+          "202": {
+            "description": "Accepted by the media worker"
+          },
+          "400": {
+            "description": "Invalid source/manifest or timing conflicts"
+          },
+          "403": {
+            "description": "Authentication, CSRF, permission or review denied"
+          },
+          "404": {
+            "description": "Unavailable private recording"
+          },
+          "409": {
+            "description": "Stale revision or inputs not ready"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/studio/signing-tracks/{pk}/render/": {
+      "post": {
+        "operationId": "signingTrack4_post",
+        "summary": "Queue private independent-video export",
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner-scoped result or video (206 for ranges)"
+          },
+          "202": {
+            "description": "Accepted by the media worker"
+          },
+          "400": {
+            "description": "Invalid source/manifest or timing conflicts"
+          },
+          "403": {
+            "description": "Authentication, CSRF, permission or review denied"
+          },
+          "404": {
+            "description": "Unavailable private recording"
+          },
+          "409": {
+            "description": "Stale revision or inputs not ready"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/studio/signing-tracks/{pk}/video/": {
+      "get": {
+        "operationId": "signingTrack5_get",
+        "summary": "Protected verified video with HTTP ranges",
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Owner-scoped result or video (206 for ranges)"
+          },
+          "202": {
+            "description": "Accepted by the media worker"
+          },
+          "400": {
+            "description": "Invalid source/manifest or timing conflicts"
+          },
+          "403": {
+            "description": "Authentication, CSRF, permission or review denied"
+          },
+          "404": {
+            "description": "Unavailable private recording"
+          },
+          "409": {
+            "description": "Stale revision or inputs not ready"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Error": {
+        "description": "Safe JSON error. Every response includes X-Request-ID.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "request_id"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Readiness": {
+        "type": "object",
+        "required": [
+          "status",
+          "checks"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ready",
+              "unavailable"
+            ]
+          },
+          "checks": {
+            "type": "object",
+            "required": [
+              "database",
+              "redis"
+            ],
+            "properties": {
+              "database": {
+                "type": "boolean"
+              },
+              "redis": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "ServiceCheck": {
+        "type": "object",
+        "required": [
+          "status",
+          "message",
+          "duration_ms"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "healthy",
+              "unhealthy",
+              "unknown"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "duration_ms": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "ServiceHealth": {
+        "type": "object",
+        "required": [
+          "status",
+          "checked_at",
+          "phase",
+          "signed_language",
+          "services"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "healthy",
+              "degraded"
+            ]
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "phase": {
+            "const": 1
+          },
+          "signed_language": {
+            "const": "bfi"
+          },
+          "services": {
+            "type": "object",
+            "required": [
+              "backend",
+              "database",
+              "migrations",
+              "redis",
+              "worker",
+              "channels"
+            ],
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ServiceCheck"
+            }
+          }
+        }
+      },
+      "LicenceDecision": {
+        "type": "object",
+        "required": [
+          "decision",
+          "rationale",
+          "evidence_url"
+        ],
+        "properties": {
+          "decision": {
+            "enum": [
+              "allowed",
+              "prohibited",
+              "unknown"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "evidence_url": {
+            "type": "string"
+          }
+        }
+      },
+      "DatasetLicence": {
+        "type": "object",
+        "required": [
+          "name",
+          "scope",
+          "permissions",
+          "conditions",
+          "source_url",
+          "attribution"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "metadata",
+              "media",
+              "motion"
+            ]
+          },
+          "permissions": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/LicenceDecision"
+            }
+          },
+          "conditions": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          }
+        }
+      },
+      "DatasetAudit": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "version",
+          "signed_language",
+          "source_sha256",
+          "normalized_sha256",
+          "statistics",
+          "metadata_licence",
+          "media_licence",
+          "pilot_preview"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "signed_language": {
+            "const": "bfi"
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "normalized_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "statistics": {
+            "type": "object",
+            "description": "Measured source/import/pilot/link statistics; unmeasured link and file-duplicate values are null."
+          },
+          "metadata_licence": {
+            "$ref": "#/components/schemas/DatasetLicence"
+          },
+          "media_licence": {
+            "$ref": "#/components/schemas/DatasetLicence"
+          },
+          "pilot_preview": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "SessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "sessionid"
+      },
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "sessionid"
+      }
+    }
+  }
+}

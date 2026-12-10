@@ -1,0 +1,10 @@
+# Phase 1 web/control environment only. Never add CV research dependencies here.
+Django==5.2.20
+djangorestframework==3.18.3
+celery[redis]==5.7.0
+channels==4.3.2
+channels-redis==4.3.0
+daphne==4.2.3
+psycopg[binary]==3.3.9
+pgvector==0.5.1
+jsonschema==4.26.0

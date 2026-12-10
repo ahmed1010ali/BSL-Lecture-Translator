@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "scope": "Explicit local research comparison on authorised project CG only; does not clear HandTalk input",
+  "official_reference": "https://developers.google.com/edge/mediapipe/solutions/vision/holistic_landmarker",
+  "models": {
+    "holistic": {
+      "repo": "litert-community/MediaPipe-HolisticLandmarker",
+      "revision": "4f2fac960e1bbb53343073a56ff524a1cfcc177e",
+      "file": "holistic_landmarker.task",
+      "bytes": 13683609,
+      "sha256": "e2dab61191e2dcd0a15f943d8e3ed1dce13c82dfa597b9dd39f562975a50c3f8",
+      "licence": "apache-2.0",
+      "licence_evidence": "https://huggingface.co/litert-community/MediaPipe-HolisticLandmarker/blob/4f2fac960e1bbb53343073a56ff524a1cfcc177e/README.md",
+      "runtime": "Existing isolated MediaPipe 1.3.0 CPU image; no web environment change"
+    }
+  }
+}

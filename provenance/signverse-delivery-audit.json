@@ -1,0 +1,8 @@
+{
+  "audit_date": "2026-12-06",
+  "revision": "0c7e956a8471acad3a9cebaeb66bb23bf5deaafa",
+  "bfi_mapping_shard_size_disagreements": 101,
+  "all_mapping_shard_size_disagreements": 723,
+  "bfi_ids_without_archive_mapping": 11,
+  "note": "Names/sizes do not prove shard contents. Reconcile mapping before selective retrieval."
+}

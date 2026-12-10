@@ -1,0 +1,63 @@
+{
+  "audit_date": "2026-12-06",
+  "scope": "Bounded public metadata sample; no media bodies",
+  "lexical_collection_reported_total": 372,
+  "lexical_metadata_records_inspected": 20,
+  "narrative_metadata_records_inspected": 1,
+  "sampled_delivery_not_available": 21,
+  "sampled_delivery_links": 0,
+  "legacy_licence_records": [
+    {
+      "title": [
+        "BF1n"
+      ],
+      "record_id": [
+        "alma9931460892404761"
+      ],
+      "rights": [
+        "open",
+        "Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 2.0 UK: England and Wales Licence. For further information on this Licence please refer to: http://creativecommons.org/licenses/by-nc-sa/2.0/uk/."
+      ]
+    }
+  ],
+  "lexical_eaf_query_hits": 0,
+  "BF6n_eaf_query_hits": 0,
+  "visible_lexical_sessions": 6,
+  "visible_narrative_sessions": 6,
+  "import_manifest_sessions": 9,
+  "lexical_prompt_list_count": 102,
+  "candidate_lexical_prompts": [
+    "ADDRESS",
+    "AFTERNOON",
+    "AMERICA",
+    "BIRTHDAY",
+    "BISCUIT",
+    "BRITAIN",
+    "BROWN",
+    "BUSINESS",
+    "CHAIR",
+    "SIT",
+    "CHINA",
+    "CHRISTMAS",
+    "COLOUR",
+    "COMPUTER",
+    "COOK (verb)",
+    "DEAD",
+    "DEAF",
+    "DOCTOR",
+    "FAMILY",
+    "FLOWER"
+  ],
+  "candidate_narrative_sessions": [
+    "BF1+2n-comp",
+    "BF9+10n-comp",
+    "BF15+16n-comp"
+  ],
+  "media_downloaded": 0,
+  "human_media_verified": 0,
+  "eaf_files_downloaded": 0,
+  "durations": null,
+  "video_formats": null,
+  "isolated_sign_timestamps": null,
+  "broken_media_links": null
+}

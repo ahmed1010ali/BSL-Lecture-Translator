@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings_test"
+pythonpath = ["backend"]
+testpaths = ["backend/tests", "tests"]
+addopts = "-ra"
+markers = ["integration: requires running Docker Compose services"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+exclude = ["references", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

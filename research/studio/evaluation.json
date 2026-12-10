@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "English research prompts only; no reference BSL has been supplied or validated",
+  "reference_bsl_reviewer": null,
+  "items": [
+    {"id":"pc-01","domain":"Project Controls","english":"The actual cost exceeded the approved baseline this month.","reference_bsl":null},
+    {"id":"pc-02","domain":"Project Controls","english":"A negative schedule variance does not always mean the critical milestone will be missed.","reference_bsl":null},
+    {"id":"pc-03","domain":"Project Controls","english":"Compare the forecast at completion with the remaining contingency.","reference_bsl":null},
+    {"id":"pc-04","domain":"Project Controls","english":"If the supplier is late, update the risk register before changing the forecast.","reference_bsl":null},
+    {"id":"pc-05","domain":"Project Controls","english":"This report separates committed expenditure from money already paid.","reference_bsl":null},
+    {"id":"pm-01","domain":"Project Management","english":"The sponsor approved the scope change after the team reviewed its impact.","reference_bsl":null},
+    {"id":"pm-02","domain":"Project Management","english":"Task B cannot begin until Task A has passed its quality review.","reference_bsl":null},
+    {"id":"pm-03","domain":"Project Management","english":"Who is accountable for resolving this dependency?","reference_bsl":null},
+    {"id":"pm-04","domain":"Project Management","english":"We will deliver the first version next week unless the acceptance criteria change.","reference_bsl":null},
+    {"id":"pm-05","domain":"Project Management","english":"The project manager and the product owner have different responsibilities.","reference_bsl":null},
+    {"id":"mk-01","domain":"Marketing","english":"Customer research describes a sample and may not represent the whole market.","reference_bsl":null},
+    {"id":"mk-02","domain":"Marketing","english":"A higher click-through rate did not produce more paying customers.","reference_bsl":null},
+    {"id":"mk-03","domain":"Marketing","english":"Position the service around the needs of this audience rather than its technical features.","reference_bsl":null},
+    {"id":"mk-04","domain":"Marketing","english":"Does the evidence support the advertising claim?","reference_bsl":null},
+    {"id":"mk-05","domain":"Marketing","english":"Brand awareness increased, but the experiment did not establish what caused the change.","reference_bsl":null}
+  ]
+}

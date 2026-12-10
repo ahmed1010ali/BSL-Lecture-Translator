@@ -1,0 +1,1014 @@
+{
+  "audit_date": "2026-12-06",
+  "scope": "Phase 2.2 public metadata/motion investigation",
+  "human_videos_downloaded": 0,
+  "participant_rights_cleared": false,
+  "translation_available": false,
+  "datasets": [
+    {
+      "slug": "bslcorpus-open-audit",
+      "provider": "bslcorpus",
+      "version": "2026-12-06-belfast-16-40",
+      "source_url": "https://bslcorpusproject.org/cava/open-access-data/",
+      "metadata_url": "https://bslcorpusproject.org/cava/open-access-data/",
+      "source_sha256": "274a850eb04affe193438e46d9ea9a473fa17bbc6ff6eaafc07ad2e342f36417",
+      "normalized_sha256": "274a850eb04affe193438e46d9ea9a473fa17bbc6ff6eaafc07ad2e342f36417",
+      "imported_at": "2026-12-06T10:39:57.811Z",
+      "provenance": {
+        "scope": "Two public Belfast 16\u201340 index pages only; not a whole corpus census.",
+        "sources": [
+          {
+            "url": "https://bslcorpusproject.org/data/region/belfast/lexical-elicitation-task/16-40/",
+            "sha256": "fa34e79b50d59e9d866eb54bd113ba9221f2fa35d9571d1fcdb7f6088fcc73d7",
+            "visible_sessions": 6
+          },
+          {
+            "url": "https://bslcorpusproject.org/data/region/belfast/narratives/16-40/",
+            "sha256": "32b792a2db7973ac6e4f6c0f5869d6f133d776d31b9fe3ec514d3ea93dab676c",
+            "visible_sessions": 6
+          }
+        ],
+        "open_terms_sha256": "b7f29a45799d0a29ae5400b86dd503f8c182c42d40fada83092e60b921c9f4cc",
+        "published_word_list_count": 102
+      },
+      "statistics": {
+        "provider": "bslcorpus",
+        "media_records": 9,
+        "candidate_note": "Sessions/prompts are not isolated sign clips or validated translations.",
+        "missing_fields": {
+          "bsl_gloss": 9,
+          "download_url": 9,
+          "duration_seconds": 9
+        },
+        "source_records": 9,
+        "vocabulary_labels": null,
+        "candidate_lexical_prompts": [
+          "ADDRESS",
+          "AFTERNOON",
+          "AMERICA",
+          "BIRTHDAY",
+          "BISCUIT",
+          "BRITAIN",
+          "BROWN",
+          "BUSINESS",
+          "CHAIR",
+          "SIT",
+          "CHINA",
+          "CHRISTMAS",
+          "COLOUR",
+          "COMPUTER",
+          "COOK (verb)",
+          "DEAD",
+          "DEAF",
+          "DOCTOR",
+          "FAMILY",
+          "FLOWER"
+        ],
+        "imported_entries": 9,
+        "imported_exemplars": 9,
+        "import_complete": true,
+        "import_cursor": 9,
+        "pilot_entries": 3,
+        "pilot_media_references": 3,
+        "pilot_media_permitted_for_research": 0,
+        "motion_reference_count": 0,
+        "verified_motion_files": 0,
+        "decoded_motion_files": 0,
+        "verified_media_files": 0,
+        "byte_duplicate_files": null,
+        "link_audit": {
+          "attempted": 0,
+          "checked": 0,
+          "unchecked": 9,
+          "accessible": null,
+          "broken": null,
+          "statuses": {
+            "unchecked": 9
+          },
+          "scope": "Selected pilot HEAD requests only; policy blocks are not broken links; no video bodies requested."
+        }
+      }
+    },
+    {
+      "slug": "bsldict-v1",
+      "provider": "bsldict",
+      "version": "v1",
+      "source_url": "https://www.robots.ox.ac.uk/~vgg/research/bsldict/",
+      "metadata_url": "https://www.robots.ox.ac.uk/~vgg/research/bsldict/data/bsldict_v1.pkl",
+      "source_sha256": "3e07487a7d64c2ece8a1cfffdc2ff54dd879bb6db2bb79e4e5e00bb9e9b415dc",
+      "normalized_sha256": "8b292657f3a9e70222faac3d449d26dd5707123c4268e7bee2fe1f96cb58a25c",
+      "imported_at": "2026-12-06T08:59:49.161Z",
+      "provenance": {
+        "changes": "Removed feature arrays; converted columnar NumPy metadata to JSON records; non-finite values become null. No video content acquired.",
+        "dataset": "BSLDict",
+        "version": "v1",
+        "source_url": "https://www.robots.ox.ac.uk/~vgg/research/bsldict/data/bsldict_v1.pkl",
+        "video_keys": [
+          "word",
+          "word_id",
+          "alternative_ix",
+          "alternative_words",
+          "videos_original",
+          "videos_360h_25fps",
+          "letter_db",
+          "page_db",
+          "sign_cnt_db",
+          "sign_text_db",
+          "sign_link_db",
+          "version_cnt_db",
+          "how_to_db",
+          "see_also_db",
+          "similar_items_db",
+          "categories_db",
+          "within_this_cat_db",
+          "video_cnt_in_version_db",
+          "video_cnt_in_sign_db",
+          "sign_text_orig_db",
+          "video_link_db",
+          "source_site_db",
+          "download_method_db",
+          "upload_date_db",
+          "name",
+          "bbox_openpose",
+          "bbox",
+          "temp_interval",
+          "features",
+          "youtube_identifier_db"
+        ],
+        "source_bytes": 154466982,
+        "source_sha256": "3e07487a7d64c2ece8a1cfffdc2ff54dd879bb6db2bb79e4e5e00bb9e9b415dc",
+        "feature_shapes": {
+          "i3d": {
+            "count": 14122,
+            "container": "list",
+            "first_item_shape": [
+              1024
+            ]
+          },
+          "mlp": {
+            "count": 14122,
+            "container": "list",
+            "first_item_shape": [
+              256
+            ]
+          }
+        },
+        "schema_version": 1,
+        "top_level_keys": [
+          "words",
+          "words_to_id",
+          "videos",
+          "words_normalised"
+        ],
+        "signed_language": "bfi",
+        "repository_revision": "8629693ae210062a7cdb41373123ba2ca4e5d856"
+      },
+      "statistics": {
+        "providers": {
+          "missing": 2451,
+          "- Deafax": 138,
+          "- SignBSL": 3,
+          "- Sam Simon": 74,
+          "- Sign4Sport": 58,
+          "- Emyn Eildon": 1,
+          "- Sahera Khan": 1,
+          "- SignStation": 3856,
+          "- Tallis Deaf": 7,
+          "- Bob McCluskey": 52,
+          "- Georgia Grace": 44,
+          "- Karl O'Keeffe": 772,
+          "- Bobs Blackwell": 1,
+          "- Evelina London": 47,
+          "- Jessica Boland": 23,
+          "- Hair and Beauty": 73,
+          "- Nathaniel Corns": 1,
+          "- Nathanael Farley": 535,
+          "- Exeter Deaf Academy": 308,
+          "- QIA Dictionary of ICT": 1221,
+          "- Jessica Kellgren-Fozard": 8,
+          "- Scottish Sensory Centre": 1161,
+          "- Ben Fletcher - Tech Signs": 44,
+          "- Royal Association for Deaf": 27,
+          "- University of Wolverhampton": 2714,
+          "- Signs, Seeds and Woods Project": 15,
+          "- National Deaf Children's Society": 462,
+          "- Scottish Institute for Biotechnology Education": 25
+        },
+        "link_audit": {
+          "attempted": 10,
+          "checked": 10,
+          "unchecked": 14112,
+          "accessible": 10,
+          "broken": 0,
+          "statuses": {
+            "accessible": 10,
+            "unchecked": 14112
+          },
+          "scope": "Selected pilot HEAD requests only; policy blocks are not broken links; no video bodies requested."
+        },
+        "source_hosts": {
+          "media.signbsl.com": 12886,
+          "www.youtube-nocookie.com": 1077,
+          "www.ssc.education.ed.ac.uk": 159
+        },
+        "media_records": 14122,
+        "missing_fields": {
+          "region": 14122,
+          "signer": 14122,
+          "video_link_db": 0,
+          "source_site_db": 2451,
+          "upload_date_db": 1077,
+          "sign_text_orig_db": 100
+        },
+        "variant_caveat": "Exemplars and source version markers are measured. No regional or linguistically verified variant identity is inferred.",
+        "duration_seconds": {
+          "missing": 0,
+          "total_reported": 44543.14
+        },
+        "vocabulary_labels": 9283,
+        "source_url_formats": {
+          "http": 159,
+          "https": 12886,
+          "protocol_relative": 1077
+        },
+        "distinct_source_urls": 14122,
+        "duplicate_url_records": 0,
+        "exemplar_distribution": {
+          "1": 6582,
+          "2": 1495,
+          "3": 622,
+          "4": 315,
+          "5": 134,
+          "6": 65,
+          "7": 29,
+          "8": 12,
+          "9": 5,
+          "10": 2
+        },
+        "source_version_markers": {
+          "0": 13230,
+          "1": 710,
+          "2": 127,
+          "3": 38,
+          "4": 11,
+          "5": 4,
+          "6": 2
+        },
+        "duplicate_upstream_names": 0,
+        "labels_with_media_records": 9261,
+        "distinct_normalized_labels": 9147,
+        "labels_without_media_records": 22,
+        "labels_with_multiple_exemplars": 2679,
+        "normalized_label_collision_groups": 134,
+        "imported_entries": 9283,
+        "imported_exemplars": 14122,
+        "import_complete": true,
+        "import_cursor": 14122,
+        "pilot_entries": 100,
+        "pilot_media_references": 100,
+        "pilot_media_permitted_for_research": 0,
+        "provider": "bsldict",
+        "source_records": null,
+        "motion_reference_count": 0,
+        "verified_motion_files": 0,
+        "decoded_motion_files": 0,
+        "candidate_note": "",
+        "candidate_lexical_prompts": [],
+        "verified_media_files": 0,
+        "byte_duplicate_files": null
+      }
+    },
+    {
+      "slug": "signverse-bfi-audit",
+      "provider": "signverse",
+      "version": "0c7e956a8471acad3a9cebaeb66bb23bf5deaafa",
+      "source_url": "https://huggingface.co/datasets/SignerX/SignVerse-2M",
+      "metadata_url": "https://huggingface.co/datasets/SignerX/SignVerse-2M",
+      "source_sha256": "d7b7d5473491e3d3f7474c53f8afe734c6d3281be0c7f03a497ab586203b1c71",
+      "normalized_sha256": "d7b7d5473491e3d3f7474c53f8afe734c6d3281be0c7f03a497ab586203b1c71",
+      "imported_at": "2026-12-06T10:48:11.746Z",
+      "provenance": {
+        "revision": "0c7e956a8471acad3a9cebaeb66bb23bf5deaafa",
+        "metadata_only": true
+      },
+      "statistics": {
+        "provider": "signverse",
+        "candidate_note": "Video-ID metadata references, not verified motion files or sign clips.",
+        "missing_fields": {},
+        "source_records": 1026,
+        "vocabulary_labels": null,
+        "upstream_measurements": {
+          "note": "Manifest membership is unverified; no tar/NPZ/caption payload downloaded.",
+          "gated": false,
+          "revision": "0c7e956a8471acad3a9cebaeb66bb23bf5deaafa",
+          "audit_date": "2026-12-06",
+          "bfi_splits": {
+            "val": 51,
+            "test": 51,
+            "train": 924
+          },
+          "metadata_rows": 39197,
+          "bfi_video_rows": 1026,
+          "tree_tar_bytes": 598541107200,
+          "tree_tar_count": 724,
+          "bfi_runtime_rows": 1026,
+          "exact_bfi_durations": null,
+          "bfi_unique_video_ids": 1026,
+          "bfi_containing_shards": 101,
+          "api_used_storage_bytes": 915508634355,
+          "exact_bfi_motion_bytes": null,
+          "bfi_uploaded_folder_ids": 1011,
+          "unique_bfi_archive_paths": [
+            "Sign_DWPose_NPZ_000375.tar",
+            "Sign_DWPose_NPZ_000377.tar",
+            "Sign_DWPose_NPZ_000378.tar",
+            "Sign_DWPose_NPZ_000381.tar",
+            "Sign_DWPose_NPZ_000384.tar",
+            "Sign_DWPose_NPZ_000385.tar",
+            "Sign_DWPose_NPZ_000386.tar",
+            "Sign_DWPose_NPZ_000387.tar",
+            "Sign_DWPose_NPZ_000388.tar",
+            "Sign_DWPose_NPZ_000390.tar",
+            "Sign_DWPose_NPZ_000392.tar",
+            "Sign_DWPose_NPZ_000393.tar",
+            "Sign_DWPose_NPZ_000394.tar",
+            "Sign_DWPose_NPZ_000395.tar",
+            "Sign_DWPose_NPZ_000396.tar",
+            "Sign_DWPose_NPZ_000397.tar",
+            "Sign_DWPose_NPZ_000398.tar",
+            "Sign_DWPose_NPZ_000399.tar",
+            "Sign_DWPose_NPZ_000400.tar",
+            "Sign_DWPose_NPZ_000401.tar",
+            "Sign_DWPose_NPZ_000402.tar",
+            "Sign_DWPose_NPZ_000403.tar",
+            "Sign_DWPose_NPZ_000404.tar",
+            "Sign_DWPose_NPZ_000405.tar",
+            "Sign_DWPose_NPZ_000406.tar",
+            "Sign_DWPose_NPZ_000407.tar",
+            "Sign_DWPose_NPZ_000408.tar",
+            "Sign_DWPose_NPZ_000409.tar",
+            "Sign_DWPose_NPZ_000410.tar",
+            "Sign_DWPose_NPZ_000411.tar",
+            "Sign_DWPose_NPZ_000412.tar",
+            "Sign_DWPose_NPZ_000413.tar",
+            "Sign_DWPose_NPZ_000414.tar",
+            "Sign_DWPose_NPZ_000416.tar",
+            "Sign_DWPose_NPZ_000417.tar",
+            "Sign_DWPose_NPZ_000418.tar",
+            "Sign_DWPose_NPZ_000419.tar",
+            "Sign_DWPose_NPZ_000420.tar",
+            "Sign_DWPose_NPZ_000421.tar",
+            "Sign_DWPose_NPZ_000422.tar",
+            "Sign_DWPose_NPZ_000423.tar",
+            "Sign_DWPose_NPZ_000424.tar",
+            "Sign_DWPose_NPZ_000425.tar",
+            "Sign_DWPose_NPZ_000426.tar",
+            "Sign_DWPose_NPZ_000427.tar",
+            "Sign_DWPose_NPZ_000428.tar",
+            "Sign_DWPose_NPZ_000429.tar",
+            "Sign_DWPose_NPZ_000430.tar",
+            "Sign_DWPose_NPZ_000431.tar",
+            "Sign_DWPose_NPZ_000432.tar",
+            "Sign_DWPose_NPZ_000433.tar",
+            "Sign_DWPose_NPZ_000434.tar",
+            "Sign_DWPose_NPZ_000435.tar",
+            "Sign_DWPose_NPZ_000436.tar",
+            "Sign_DWPose_NPZ_000437.tar",
+            "Sign_DWPose_NPZ_000438.tar",
+            "Sign_DWPose_NPZ_000439.tar",
+            "Sign_DWPose_NPZ_000440.tar",
+            "Sign_DWPose_NPZ_000441.tar",
+            "Sign_DWPose_NPZ_000442.tar",
+            "Sign_DWPose_NPZ_000443.tar",
+            "Sign_DWPose_NPZ_000445.tar",
+            "Sign_DWPose_NPZ_000446.tar",
+            "Sign_DWPose_NPZ_000448.tar",
+            "Sign_DWPose_NPZ_000450.tar",
+            "Sign_DWPose_NPZ_000451.tar",
+            "Sign_DWPose_NPZ_000452.tar",
+            "Sign_DWPose_NPZ_000454.tar",
+            "Sign_DWPose_NPZ_000455.tar",
+            "Sign_DWPose_NPZ_000456.tar",
+            "Sign_DWPose_NPZ_000458.tar",
+            "Sign_DWPose_NPZ_000460.tar",
+            "Sign_DWPose_NPZ_000461.tar",
+            "Sign_DWPose_NPZ_000462.tar",
+            "Sign_DWPose_NPZ_000463.tar",
+            "Sign_DWPose_NPZ_000466.tar",
+            "Sign_DWPose_NPZ_000471.tar",
+            "Sign_DWPose_NPZ_000472.tar",
+            "Sign_DWPose_NPZ_000474.tar",
+            "Sign_DWPose_NPZ_000479.tar",
+            "Sign_DWPose_NPZ_000543.tar",
+            "Sign_DWPose_NPZ_000547.tar",
+            "Sign_DWPose_NPZ_000583.tar",
+            "Sign_DWPose_NPZ_000604.tar",
+            "Sign_DWPose_NPZ_000611.tar",
+            "Sign_DWPose_NPZ_000625.tar",
+            "Sign_DWPose_NPZ_000654.tar",
+            "Sign_DWPose_NPZ_000655.tar",
+            "Sign_DWPose_NPZ_000656.tar",
+            "Sign_DWPose_NPZ_000657.tar",
+            "Sign_DWPose_NPZ_000658.tar",
+            "Sign_DWPose_NPZ_000659.tar",
+            "Sign_DWPose_NPZ_000660.tar",
+            "Sign_DWPose_NPZ_000661.tar",
+            "Sign_DWPose_NPZ_000662.tar",
+            "Sign_DWPose_NPZ_000663.tar",
+            "Sign_DWPose_NPZ_000666.tar",
+            "Sign_DWPose_NPZ_000667.tar",
+            "Sign_DWPose_NPZ_000682.tar",
+            "Sign_DWPose_NPZ_000706.tar",
+            "Sign_DWPose_NPZ_000708.tar"
+          ],
+          "metadata_unique_video_ids": 39197,
+          "bfi_subtitle_segment_count": null,
+          "bfi_motion_files_downloaded": 0,
+          "bfi_runtime_nonempty_fields": {
+            "subtitle_en": 0,
+            "archive_name": 0,
+            "duration_sec": 0,
+            "upload_status": 0,
+            "process_status": 0,
+            "subtitle_en_source": 0,
+            "subtitle_texts_json": 0
+          },
+          "tree_all_current_file_bytes": 598623122093,
+          "verified_bfi_motion_samples": 0,
+          "missing_mapped_archive_paths": [
+            "Sign_DWPose_NPZ_000074.tar",
+            "Sign_DWPose_NPZ_000088.tar",
+            "Sign_DWPose_NPZ_000215.tar"
+          ],
+          "bfi_archive_manifest_video_ids": 1015,
+          "bfi_containing_shards_found_in_tree": 101,
+          "bfi_containing_shard_bytes_including_other_languages": 54464296960
+        },
+        "imported_entries": 0,
+        "imported_exemplars": 0,
+        "import_complete": true,
+        "import_cursor": 1026,
+        "pilot_entries": 0,
+        "pilot_media_references": 0,
+        "pilot_media_permitted_for_research": 0,
+        "motion_reference_count": 1026,
+        "verified_motion_files": 0,
+        "decoded_motion_files": 0,
+        "candidate_lexical_prompts": [],
+        "verified_media_files": 0,
+        "byte_duplicate_files": null,
+        "link_audit": {
+          "attempted": 0,
+          "checked": 0,
+          "unchecked": 0,
+          "accessible": null,
+          "broken": null,
+          "statuses": {},
+          "scope": "Selected pilot HEAD requests only; policy blocks are not broken links; no video bodies requested."
+        }
+      }
+    }
+  ],
+  "corpus_document_receipts": [
+    {
+      "file": "page-0.html",
+      "url": "https://bslcorpusproject.org/cava/open-access-data/",
+      "sha256": "b7f29a45799d0a29ae5400b86dd503f8c182c42d40fada83092e60b921c9f4cc",
+      "bytes": 78123
+    },
+    {
+      "file": "page-1.html",
+      "url": "https://bslcorpusproject.org/cava/acknowledgements-and-citation/",
+      "sha256": "f1b34862c89c075da928e51cc61245af7a966c15fd677e934f3e1744cb3cebf4",
+      "bytes": 77522
+    },
+    {
+      "file": "page-2.html",
+      "url": "https://bslcorpusproject.org/cava/",
+      "sha256": "88a771589bade19e088c37478b638d82f09ca17c50f3d76bee697d139780aab3",
+      "bytes": 81484
+    },
+    {
+      "file": "lexical-young.html",
+      "url": "https://bslcorpusproject.org/data/region/belfast/lexical-elicitation-task/16-40/",
+      "sha256": "fa34e79b50d59e9d866eb54bd113ba9221f2fa35d9571d1fcdb7f6088fcc73d7",
+      "bytes": 97058
+    },
+    {
+      "file": "narrative-young.html",
+      "url": "https://bslcorpusproject.org/data/region/belfast/narratives/16-40/",
+      "sha256": "32b792a2db7973ac6e4f6c0f5869d6f133d776d31b9fe3ec514d3ea93dab676c",
+      "bytes": 93471
+    },
+    {
+      "file": "primo-lexical20.json",
+      "url": "https://ucl.primo.exlibrisgroup.com/primaws/rest/pub/pnxs?vid=44UCL_INST%3AUCL_VU2&q=cdparentid%2Cexact%2C81354490160004761&scope=browse_search&offset=0&limit=20&lang=en&isCDSearch=true",
+      "sha256": "e6608fa7645de770d11c3719460928057b3f7fc8a7462e3c38fb769b086cb7a8",
+      "bytes": 60932
+    },
+    {
+      "file": "primo-lexical-eaf.json",
+      "url": "https://ucl.primo.exlibrisgroup.com/primaws/rest/pub/pnxs?vid=44UCL_INST%3AUCL_VU2&q=cdparentid%2Cexact%2C81354490160004761%2CAND%3Bany%2Ccontains%2Ceaf&scope=browse_search&offset=0&limit=3&lang=en&isCDSearch=true",
+      "sha256": "4c6651e503892db4bc8fd9e181d0fd4b95651b41d267b7b455e3e65b8a60bc2f",
+      "bytes": 566
+    },
+    {
+      "file": "primo-narrative-one.json",
+      "url": "https://ucl.primo.exlibrisgroup.com/primaws/rest/pub/pnxs?vid=44UCL_INST%3AUCL_VU2&q=title%2Cexact%2CBF1n&scope=browse_search&offset=0&limit=3&lang=en&isCDSearch=true",
+      "sha256": "ff37997f228a09ce8c2c5d3c4fc4b67863e706058b1e12bc924db138d3fea3ad",
+      "bytes": 4531
+    },
+    {
+      "file": "primo-narrative-eaf.json",
+      "url": "https://ucl.primo.exlibrisgroup.com/primaws/rest/pub/pnxs?vid=44UCL_INST%3AUCL_VU2&q=title%2Ccontains%2CBF6n.eaf&scope=browse_search&offset=0&limit=3&lang=en&isCDSearch=true",
+      "sha256": "1b4d592e7add71bc7800cd1076a1cb5bab0c96aded507b7d99370d5b82494834",
+      "bytes": 568
+    }
+  ],
+  "corpus_bounded_measurements": {
+    "audit_date": "2026-12-06",
+    "scope": "Bounded public metadata sample; no media bodies",
+    "lexical_collection_reported_total": 372,
+    "lexical_metadata_records_inspected": 20,
+    "narrative_metadata_records_inspected": 1,
+    "sampled_delivery_not_available": 21,
+    "sampled_delivery_links": 0,
+    "legacy_licence_records": [
+      {
+        "title": [
+          "BF1n"
+        ],
+        "record_id": [
+          "alma9931460892404761"
+        ],
+        "rights": [
+          "open",
+          "Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 2.0 UK: England and Wales Licence. For further information on this Licence please refer to: http://creativecommons.org/licenses/by-nc-sa/2.0/uk/."
+        ]
+      }
+    ],
+    "lexical_eaf_query_hits": 0,
+    "BF6n_eaf_query_hits": 0,
+    "visible_lexical_sessions": 6,
+    "visible_narrative_sessions": 6,
+    "import_manifest_sessions": 9,
+    "lexical_prompt_list_count": 102,
+    "candidate_lexical_prompts": [
+      "ADDRESS",
+      "AFTERNOON",
+      "AMERICA",
+      "BIRTHDAY",
+      "BISCUIT",
+      "BRITAIN",
+      "BROWN",
+      "BUSINESS",
+      "CHAIR",
+      "SIT",
+      "CHINA",
+      "CHRISTMAS",
+      "COLOUR",
+      "COMPUTER",
+      "COOK (verb)",
+      "DEAD",
+      "DEAF",
+      "DOCTOR",
+      "FAMILY",
+      "FLOWER"
+    ],
+    "candidate_narrative_sessions": [
+      "BF1+2n-comp",
+      "BF9+10n-comp",
+      "BF15+16n-comp"
+    ],
+    "media_downloaded": 0,
+    "human_media_verified": 0,
+    "eaf_files_downloaded": 0,
+    "durations": null,
+    "video_formats": null,
+    "isolated_sign_timestamps": null,
+    "broken_media_links": null
+  },
+  "signverse_bounded_measurements": {
+    "audit_date": "2026-12-06",
+    "revision": "0c7e956a8471acad3a9cebaeb66bb23bf5deaafa",
+    "metadata_rows": 39197,
+    "metadata_unique_video_ids": 39197,
+    "bfi_video_rows": 1026,
+    "bfi_unique_video_ids": 1026,
+    "bfi_splits": {
+      "train": 924,
+      "test": 51,
+      "val": 51
+    },
+    "bfi_subtitle_segment_count": null,
+    "bfi_runtime_rows": 1026,
+    "bfi_runtime_nonempty_fields": {
+      "duration_sec": 0,
+      "subtitle_en": 0,
+      "subtitle_en_source": 0,
+      "subtitle_texts_json": 0,
+      "archive_name": 0,
+      "process_status": 0,
+      "upload_status": 0
+    },
+    "bfi_archive_manifest_video_ids": 1015,
+    "bfi_uploaded_folder_ids": 1011,
+    "bfi_containing_shards": 101,
+    "bfi_containing_shards_found_in_tree": 101,
+    "bfi_containing_shard_bytes_including_other_languages": 54464296960,
+    "tree_tar_count": 724,
+    "tree_tar_bytes": 598541107200,
+    "tree_all_current_file_bytes": 598623122093,
+    "api_used_storage_bytes": 915508634355,
+    "gated": false,
+    "unique_bfi_archive_paths": [
+      "Sign_DWPose_NPZ_000375.tar",
+      "Sign_DWPose_NPZ_000377.tar",
+      "Sign_DWPose_NPZ_000378.tar",
+      "Sign_DWPose_NPZ_000381.tar",
+      "Sign_DWPose_NPZ_000384.tar",
+      "Sign_DWPose_NPZ_000385.tar",
+      "Sign_DWPose_NPZ_000386.tar",
+      "Sign_DWPose_NPZ_000387.tar",
+      "Sign_DWPose_NPZ_000388.tar",
+      "Sign_DWPose_NPZ_000390.tar",
+      "Sign_DWPose_NPZ_000392.tar",
+      "Sign_DWPose_NPZ_000393.tar",
+      "Sign_DWPose_NPZ_000394.tar",
+      "Sign_DWPose_NPZ_000395.tar",
+      "Sign_DWPose_NPZ_000396.tar",
+      "Sign_DWPose_NPZ_000397.tar",
+      "Sign_DWPose_NPZ_000398.tar",
+      "Sign_DWPose_NPZ_000399.tar",
+      "Sign_DWPose_NPZ_000400.tar",
+      "Sign_DWPose_NPZ_000401.tar",
+      "Sign_DWPose_NPZ_000402.tar",
+      "Sign_DWPose_NPZ_000403.tar",
+      "Sign_DWPose_NPZ_000404.tar",
+      "Sign_DWPose_NPZ_000405.tar",
+      "Sign_DWPose_NPZ_000406.tar",
+      "Sign_DWPose_NPZ_000407.tar",
+      "Sign_DWPose_NPZ_000408.tar",
+      "Sign_DWPose_NPZ_000409.tar",
+      "Sign_DWPose_NPZ_000410.tar",
+      "Sign_DWPose_NPZ_000411.tar",
+      "Sign_DWPose_NPZ_000412.tar",
+      "Sign_DWPose_NPZ_000413.tar",
+      "Sign_DWPose_NPZ_000414.tar",
+      "Sign_DWPose_NPZ_000416.tar",
+      "Sign_DWPose_NPZ_000417.tar",
+      "Sign_DWPose_NPZ_000418.tar",
+      "Sign_DWPose_NPZ_000419.tar",
+      "Sign_DWPose_NPZ_000420.tar",
+      "Sign_DWPose_NPZ_000421.tar",
+      "Sign_DWPose_NPZ_000422.tar",
+      "Sign_DWPose_NPZ_000423.tar",
+      "Sign_DWPose_NPZ_000424.tar",
+      "Sign_DWPose_NPZ_000425.tar",
+      "Sign_DWPose_NPZ_000426.tar",
+      "Sign_DWPose_NPZ_000427.tar",
+      "Sign_DWPose_NPZ_000428.tar",
+      "Sign_DWPose_NPZ_000429.tar",
+      "Sign_DWPose_NPZ_000430.tar",
+      "Sign_DWPose_NPZ_000431.tar",
+      "Sign_DWPose_NPZ_000432.tar",
+      "Sign_DWPose_NPZ_000433.tar",
+      "Sign_DWPose_NPZ_000434.tar",
+      "Sign_DWPose_NPZ_000435.tar",
+      "Sign_DWPose_NPZ_000436.tar",
+      "Sign_DWPose_NPZ_000437.tar",
+      "Sign_DWPose_NPZ_000438.tar",
+      "Sign_DWPose_NPZ_000439.tar",
+      "Sign_DWPose_NPZ_000440.tar",
+      "Sign_DWPose_NPZ_000441.tar",
+      "Sign_DWPose_NPZ_000442.tar",
+      "Sign_DWPose_NPZ_000443.tar",
+      "Sign_DWPose_NPZ_000445.tar",
+      "Sign_DWPose_NPZ_000446.tar",
+      "Sign_DWPose_NPZ_000448.tar",
+      "Sign_DWPose_NPZ_000450.tar",
+      "Sign_DWPose_NPZ_000451.tar",
+      "Sign_DWPose_NPZ_000452.tar",
+      "Sign_DWPose_NPZ_000454.tar",
+      "Sign_DWPose_NPZ_000455.tar",
+      "Sign_DWPose_NPZ_000456.tar",
+      "Sign_DWPose_NPZ_000458.tar",
+      "Sign_DWPose_NPZ_000460.tar",
+      "Sign_DWPose_NPZ_000461.tar",
+      "Sign_DWPose_NPZ_000462.tar",
+      "Sign_DWPose_NPZ_000463.tar",
+      "Sign_DWPose_NPZ_000466.tar",
+      "Sign_DWPose_NPZ_000471.tar",
+      "Sign_DWPose_NPZ_000472.tar",
+      "Sign_DWPose_NPZ_000474.tar",
+      "Sign_DWPose_NPZ_000479.tar",
+      "Sign_DWPose_NPZ_000543.tar",
+      "Sign_DWPose_NPZ_000547.tar",
+      "Sign_DWPose_NPZ_000583.tar",
+      "Sign_DWPose_NPZ_000604.tar",
+      "Sign_DWPose_NPZ_000611.tar",
+      "Sign_DWPose_NPZ_000625.tar",
+      "Sign_DWPose_NPZ_000654.tar",
+      "Sign_DWPose_NPZ_000655.tar",
+      "Sign_DWPose_NPZ_000656.tar",
+      "Sign_DWPose_NPZ_000657.tar",
+      "Sign_DWPose_NPZ_000658.tar",
+      "Sign_DWPose_NPZ_000659.tar",
+      "Sign_DWPose_NPZ_000660.tar",
+      "Sign_DWPose_NPZ_000661.tar",
+      "Sign_DWPose_NPZ_000662.tar",
+      "Sign_DWPose_NPZ_000663.tar",
+      "Sign_DWPose_NPZ_000666.tar",
+      "Sign_DWPose_NPZ_000667.tar",
+      "Sign_DWPose_NPZ_000682.tar",
+      "Sign_DWPose_NPZ_000706.tar",
+      "Sign_DWPose_NPZ_000708.tar"
+    ],
+    "missing_mapped_archive_paths": [
+      "Sign_DWPose_NPZ_000074.tar",
+      "Sign_DWPose_NPZ_000088.tar",
+      "Sign_DWPose_NPZ_000215.tar"
+    ],
+    "bfi_motion_files_downloaded": 0,
+    "verified_bfi_motion_samples": 0,
+    "exact_bfi_durations": null,
+    "exact_bfi_motion_bytes": null,
+    "note": "Manifest membership is unverified; no tar/NPZ/caption payload downloaded."
+  },
+  "signverse_delivery_conflicts": {
+    "audit_date": "2026-12-06",
+    "revision": "0c7e956a8471acad3a9cebaeb66bb23bf5deaafa",
+    "bfi_mapping_shard_size_disagreements": 101,
+    "all_mapping_shard_size_disagreements": 723,
+    "bfi_ids_without_archive_mapping": 11,
+    "note": "Names/sizes do not prove shard contents. Reconcile mapping before selective retrieval."
+  },
+  "motion_document_receipts": [
+    {
+      "file": "hf-bsl-model-search.json",
+      "url": "https://huggingface.co/api/models?search=bsl&limit=50",
+      "pagination_link": "<https://huggingface.co/api/models?search=bsl&limit=50&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2MzQ2MzliNjQ5NDdhMDFjNmIwOGM3N2EifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dLCJzZWFyY2hTZXF1ZW5jZVRva2VuIjoiQ0thOTd3RWFDU0VBQUFBQUFBQUFBQm9PV2d4alJqbTJTVWVnSEdzSXgzb2lEbG9NWTBZNXRrbEhvQnhyQ01kNiJ9>; rel=\"next\"",
+      "sha256": "8fcdc83d714ec77eebdf16963f7b158bc744c97c31a4a6b0d1144874c4f3f7f5",
+      "bytes": 17211,
+      "http_status": 200
+    },
+    {
+      "file": "hf-en-bsl-card.md",
+      "url": "https://huggingface.co/dapooni/sorsolingo-mt-en-bsl/raw/main/README.md",
+      "pagination_link": null,
+      "sha256": "4880cda4a1c60675682e72c71819d4b5adc9dce9058a31e075454ce91cc1c773",
+      "bytes": 1265,
+      "http_status": 200
+    },
+    {
+      "file": "hf-en-bsl-api.json",
+      "url": "https://huggingface.co/api/models/dapooni/sorsolingo-mt-en-bsl",
+      "pagination_link": null,
+      "sha256": "8501a7b3473427af718936e2c80503883cbb283971f713dbce28db9b585ccfab",
+      "bytes": 5481,
+      "http_status": 200
+    },
+    {
+      "file": "hf-bsl-en-card.md",
+      "url": "https://huggingface.co/dapooni/sorsolingo-mt-bsl-en/raw/main/README.md",
+      "pagination_link": null,
+      "sha256": "768252c94095c2cb33829261783b5a6e1d9c8c0d9527895524d97ac66aff442e",
+      "bytes": 1255,
+      "http_status": 200
+    },
+    {
+      "file": "english2bsl-paper.html",
+      "url": "https://aclanthology.org/2023.ltedi-1.2/",
+      "pagination_link": null,
+      "sha256": "b72a3c6b6c458fa10befd9af36418979a095f654669f680dc245103cce74ce49",
+      "bytes": 40553,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-visualizer-source.py",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/scripts/visualize_dwpose_npz.py",
+      "sha256": "b75ebb3a9cd66ebbdaf2216a03be35ebf03df250014d51724151ea06415143e4",
+      "bytes": 22560,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-pipeline-caption.py",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/scripts/pipeline01_download_video_fix_caption.py",
+      "sha256": "157c0195311e0422ce64bf4d2be343a0d8994ece1e90738583a79d20db2ce4b7",
+      "bytes": 39693,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-pipeline-upload.py",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/scripts/pipeline03_upload_to_huggingface.py",
+      "sha256": "1113917753afd2ad0796671d0b73005234d1a48a80b2f37ba6e76542af3eec2d",
+      "bytes": 31802,
+      "http_status": 200
+    },
+    {
+      "file": "experiment-sources.md",
+      "url": "https://raw.githubusercontent.com/chrisns/bsl-experiment/ac0aee044e24949382436d798c4cd04f4925fb9d/docs/bsl-data-sources.md",
+      "sha256": "3f3dc8f791efc291100687f509f241ea068e0f852927dd149d056d03983047c9",
+      "bytes": 21097,
+      "http_status": 200
+    },
+    {
+      "file": "experiment-model-metadata.json",
+      "url": "https://raw.githubusercontent.com/chrisns/bsl-experiment/ac0aee044e24949382436d798c4cd04f4925fb9d/frontend/model_metadata.json",
+      "sha256": "3e7ddfd3d263e6b46fd2181957896d2350b37cec1899761b4e164b1e62ac58e3",
+      "bytes": 342970,
+      "http_status": 200
+    },
+    {
+      "file": "experiment-license.txt",
+      "url": "https://raw.githubusercontent.com/chrisns/bsl-experiment/ac0aee044e24949382436d798c4cd04f4925fb9d/LICENSE",
+      "sha256": "f9591d335a3bc5ad900b71506eba26111accb57e9f5a82b0fcd332b08b7a7943",
+      "bytes": 1076,
+      "http_status": 200
+    },
+    {
+      "file": "signature-demo.html",
+      "url": "https://iet.open.ac.uk/tetavi/index.html",
+      "sha256": "40a36ad28696d83a1b0d79d153b87a9cf14ce0c1a4f6450dba997eabe00365aa",
+      "bytes": 10474,
+      "http_status": 200
+    },
+    {
+      "file": "progressive-readme.md",
+      "url": "https://raw.githubusercontent.com/BenSaunders27/ProgressiveTransformersSLP/master/README.md",
+      "sha256": "508b15a12a7e3cc3b59a458f20fcbc0e1a5571ad658e50fd36f3522c9a7ed892",
+      "bytes": 3690,
+      "http_status": 200
+    },
+    {
+      "file": "spoken-signed-readme.md",
+      "url": "https://raw.githubusercontent.com/sign-language-processing/spoken-to-signed-translation/main/README.md",
+      "sha256": "f559306fa4354c6c9d332d426a4e69f7a336655ab81d8f31137735a380a4f475",
+      "bytes": 12035,
+      "http_status": 200
+    },
+    {
+      "file": "signgpt.html",
+      "url": "https://cogvis-cvssp.github.io/signgpt/research.html",
+      "sha256": "554f3bba78ca79eeef4e9f1e27100b5db79160c8b912591a1cbf91254aa6e15f",
+      "bytes": 27981,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-original.csv",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/Sign-DWPose-2M-metadata_ori.csv",
+      "sha256": "79e8d2c35b0d3ed31b7e3c32348a1ce64513ca0ef217d7c1cbbd6b14410e7f08",
+      "bytes": 667188,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-split.csv",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/SignVerse-2M-metadata_split.csv",
+      "sha256": "dfa9b7946ce0713bcd31ad5bc1dce9539cb74e05ba56c477b747fd858a058e40",
+      "bytes": 896523,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-processed.csv",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/runtime_state/SignVerse-2M-metadata_processed.csv",
+      "sha256": "b75cfcdd80b1191ba061bb1be38728165db2e0cf408763ab9357ca7f48fea8d3",
+      "bytes": 3453105,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-upload-progress.json",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/runtime_state/archive_upload_progress.json",
+      "sha256": "c1a3912f5995bb12edf63249e16ac6ef2e97624c732caa8de738eebc53bdf369",
+      "bytes": 1675732,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-metadata.json",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/metadata.json",
+      "sha256": "8a5213a58fc5483585fd11d378aafd0521f95a30797aa5fc64533b36703f265f",
+      "bytes": 15024,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-pose-source.py",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/scripts/pipeline02_extract_dwpose_from_video.py",
+      "sha256": "621c9cc45296ff62feffae2a41cfe549698892314c6557f758b11c5c84d58430",
+      "bytes": 35297,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-croissant-shards.csv",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/resolve/0c7e956a8471acad3a9cebaeb66bb23bf5deaafa/debug/croissant_shard_manifest.csv",
+      "sha256": "9fa5a2d82f875d0d0cce3f90424cebd48fb37e723d03128900197a28e0b63619",
+      "bytes": 12807,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-api.json",
+      "url": "https://huggingface.co/api/datasets/SignerX/SignVerse-2M",
+      "sha256": "7c567c95b3061ed83d6b2a6055edc71552f5d0c9898dfceacc82b43d86597551",
+      "bytes": 41674,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-card.md",
+      "url": "https://huggingface.co/datasets/SignerX/SignVerse-2M/raw/main/README.md",
+      "sha256": "c187b6dbac4fdfa89b218f0d599dfe4c32dc22009841f1aaf2eea5f28cedf358",
+      "bytes": 15282,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-tree.json",
+      "url": "https://huggingface.co/api/datasets/SignerX/SignVerse-2M/tree/main?recursive=true&limit=1000",
+      "sha256": "ba00f6cd34c456781a94d34120eebffc0aa78ccec1cddad70de9c313dd6971a0",
+      "bytes": 236755,
+      "http_status": 200
+    },
+    {
+      "file": "signverse-code-api.json",
+      "url": "https://api.github.com/repos/SignerX/SignVerse-2M/git/trees/main?recursive=1",
+      "sha256": "f4834b6054ee4262be90d1f9ef6cf660bd2b49c024ce661b63852f959a92d3ab",
+      "bytes": 4817,
+      "http_status": 200
+    },
+    {
+      "file": "signavatars-tree.json",
+      "url": "https://api.github.com/repos/ZhengdiYu/SignAvatars/git/trees/main?recursive=1",
+      "sha256": "1b0a9adc9f0af97cdb41aed4a3cd6e0eb097fbed2bfd7558e27cc4fa0c93f51e",
+      "bytes": 199052,
+      "http_status": 200
+    },
+    {
+      "file": "signavatars-readme.md",
+      "url": "https://raw.githubusercontent.com/ZhengdiYu/SignAvatars/main/README.md",
+      "sha256": "2a0546750c8b46a8b2847129ff333d56456b1269765d5a36d22d0edc28cb45f8",
+      "bytes": 13175,
+      "http_status": 200
+    },
+    {
+      "file": "galt-readme.md",
+      "url": "https://raw.githubusercontent.com/StudioGalt/Sign-Language-Mocap-Archive/main/README.md",
+      "sha256": "26cd2d47449033cf5893a668ea4fe6a14ba39d337948752d7e34b516f6637950",
+      "bytes": 14474,
+      "http_status": 200
+    },
+    {
+      "file": "galt-license.txt",
+      "url": "https://raw.githubusercontent.com/StudioGalt/Sign-Language-Mocap-Archive/main/LICENSE",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "http_status": 200
+    },
+    {
+      "file": "galt-summary.md",
+      "url": "https://raw.githubusercontent.com/StudioGalt/Sign-Language-Mocap-Archive/main/catalog/SUMMARY.md",
+      "sha256": "4f43983d9a91638c74532b2576b2d7f09f19721f270c60c3623911151d398136",
+      "bytes": 2096,
+      "http_status": 200
+    },
+    {
+      "file": "experiment-tree.json",
+      "url": "https://api.github.com/repos/chrisns/bsl-experiment/git/trees/main?recursive=1",
+      "sha256": "d69677df578193455959386a64de22f5c70baa2169cb34821dffb738069b7cfc",
+      "bytes": 40652,
+      "http_status": 200
+    },
+    {
+      "file": "experiment-readme.md",
+      "url": "https://raw.githubusercontent.com/chrisns/bsl-experiment/main/README.md",
+      "sha256": "df343c1e4b371db49514c8a8724ba4294818943087a864d033c306855a43cfe4",
+      "bytes": 3740,
+      "http_status": 200
+    },
+    {
+      "file": "bobsl.html",
+      "url": "https://www.robots.ox.ac.uk/~vgg/data/bobsl/",
+      "sha256": "911b7c42ffd6383735880980ce81330aeb7b8fae664e84bda55a87490602dc56",
+      "bytes": 104981,
+      "http_status": 200
+    },
+    {
+      "file": "signature.html",
+      "url": "https://iet.open.ac.uk/projects/signature-bsl",
+      "sha256": "f59608a33de453f959e5792e40da6d518e3381368f450cc84610c5715528d375",
+      "bytes": 43109,
+      "http_status": 200
+    }
+  ],
+  "phase51_audit": {
+    "audit_date": "2026-12-09",
+    "intended_use": "Commercial project / paid service, explicitly confirmed by user",
+    "rights_matrix": "OPEN_BSL_LICENSING_MATRIX.csv",
+    "rights_matrix_sha256": "6017569bfd094f6562463a105aab1549951cea681749ec36d736ae8020a91014",
+    "inventory": "artifacts/translation/phase51/dataset-inventory.json",
+    "source_receipts": "artifacts/translation/phase51/source-receipt.json",
+    "newly_acquired_annotation_archive_bytes": 7459722,
+    "newly_acquired_media_bytes": 0,
+    "newly_acquired_motion_bytes": 0,
+    "newly_verified_training_pairs": 0,
+    "training_executed": false,
+    "database_permissions_changed": false,
+    "historical_sections_preserved": true,
+    "decision": "NO-GO training; conditional future owned-data pilot only"
+  }
+}

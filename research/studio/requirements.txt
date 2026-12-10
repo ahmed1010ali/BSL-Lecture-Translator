@@ -1,0 +1,2 @@
+# Isolated media worker only; no bpy/pose/ML packages in the Django web runtime.
+psutil==7.2.2

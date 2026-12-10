@@ -1,0 +1,899 @@
+{
+  "record_type": "acquisition_index_not_training_corpus",
+  "phase": "5.2",
+  "date": "2026-12-09",
+  "organisation_label": "Kent Business College",
+  "legal_entity_verified": false,
+  "outcome": "B_original_recording_package_ready_for_review",
+  "existing_contracts": [
+    "bsl-motion/1",
+    "local-capture/1",
+    "existing review_capture exact-file grant"
+  ],
+  "new_media_budget_bytes": 5368709120,
+  "new_media_bytes": 0,
+  "actual_acquired_samples": [],
+  "verified_english_bsl_pairs": 0,
+  "pending_recording_prompts": [
+    {
+      "prompt_id": "P01",
+      "english_source_text": "Read the case study before today's group discussion.",
+      "categories": [
+        "General academic instruction"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P02",
+      "english_source_text": "Explain your decision using the evidence in the risk register.",
+      "categories": [
+        "General academic instruction"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P03",
+      "english_source_text": "An issue has already happened, but a risk concerns a possible future event.",
+      "categories": [
+        "Risk definition"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P04",
+      "english_source_text": "A project assumption should be checked rather than treated as a fact.",
+      "categories": [
+        "Risk definition",
+        "assumptions"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P05",
+      "english_source_text": "Ask the project team to list possible causes of a supplier delay.",
+      "categories": [
+        "Risk identification"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P06",
+      "english_source_text": "Record one threat and one opportunity for the software upgrade.",
+      "categories": [
+        "Identification",
+        "threats and opportunities"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P07",
+      "english_source_text": "This delivery risk has a high probability.",
+      "categories": [
+        "Probability"
+      ],
+      "contrast_group": "probability-impact",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P08",
+      "english_source_text": "This delivery risk has a high impact.",
+      "categories": [
+        "Impact"
+      ],
+      "contrast_group": "probability-impact",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P09",
+      "english_source_text": "The estimated probability of the delay is twenty per cent.",
+      "categories": [
+        "Probability",
+        "numerical quantity"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P10",
+      "english_source_text": "The expected repair cost is two thousand pounds.",
+      "categories": [
+        "Cost",
+        "numerical quantity"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P11",
+      "english_source_text": "A missing safety inspection could prevent the site from opening.",
+      "categories": [
+        "Threat"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P12",
+      "english_source_text": "A supplier discount could release money for staff training.",
+      "categories": [
+        "Opportunity"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P13",
+      "english_source_text": "Avoid the threat by removing the unsafe activity from the plan.",
+      "categories": [
+        "Risk response",
+        "avoidance"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P14",
+      "english_source_text": "Reduce the risk by testing the backup system before the launch.",
+      "categories": [
+        "Risk response",
+        "mitigation"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P15",
+      "english_source_text": "Accept this risk and set aside a contingency budget.",
+      "categories": [
+        "Risk response",
+        "acceptance"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P16",
+      "english_source_text": "The team expects the probability of delay to increase.",
+      "categories": [
+        "Probability change"
+      ],
+      "contrast_group": "increase-decrease",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P17",
+      "english_source_text": "The team expects the probability of delay to decrease.",
+      "categories": [
+        "Probability change"
+      ],
+      "contrast_group": "increase-decrease",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P18",
+      "english_source_text": "The sponsor has approved the response plan.",
+      "categories": [
+        "Approval"
+      ],
+      "contrast_group": "approved-not-approved",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P19",
+      "english_source_text": "The sponsor has not approved the response plan.",
+      "categories": [
+        "Negation"
+      ],
+      "contrast_group": "approved-not-approved",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P20",
+      "english_source_text": "The equipment failure would delay the project by five days.",
+      "categories": [
+        "Schedule",
+        "numerical quantity"
+      ],
+      "contrast_group": "five-ten-days",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P21",
+      "english_source_text": "The equipment failure would delay the project by ten days.",
+      "categories": [
+        "Schedule",
+        "numerical quantity"
+      ],
+      "contrast_group": "five-ten-days",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P22",
+      "english_source_text": "If the supplier misses the delivery date, notify the risk owner.",
+      "categories": [
+        "Conditional possibility"
+      ],
+      "contrast_group": "if-when",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P23",
+      "english_source_text": "When the supplier misses the delivery date, notify the risk owner.",
+      "categories": [
+        "Expected-event framing"
+      ],
+      "contrast_group": "if-when",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P24",
+      "english_source_text": "The risk owner is responsible for checking whether the response is working.",
+      "categories": [
+        "Risk ownership"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P25",
+      "english_source_text": "Review the highest-priority risks at every weekly project meeting.",
+      "categories": [
+        "Monitoring"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P26",
+      "english_source_text": "Escalate the risk to the sponsor if the reserve is not enough.",
+      "categories": [
+        "Escalation",
+        "conditional"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P27",
+      "english_source_text": "Do not close the risk record until the repair has been checked.",
+      "categories": [
+        "Negation",
+        "monitoring"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P28",
+      "english_source_text": "The schedule can change even when the total budget stays the same.",
+      "categories": [
+        "Cost and schedule"
+      ],
+      "contrast_group": null,
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P29",
+      "english_source_text": "The project manager must inform the finance team about the cost increase.",
+      "categories": [
+        "Ownership",
+        "cost",
+        "recipient"
+      ],
+      "contrast_group": "finance-procurement",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    },
+    {
+      "prompt_id": "P30",
+      "english_source_text": "The project manager must inform the procurement team about the cost increase.",
+      "categories": [
+        "Ownership",
+        "cost",
+        "recipient"
+      ],
+      "contrast_group": "finance-procurement",
+      "prompt_version": "phase52-v1",
+      "required_signed_language": "bfi",
+      "status": "awaiting_contributor_recording",
+      "contributor_reference": null,
+      "sample_ids": [],
+      "approved_bsl_translation": null
+    }
+  ],
+  "sample_manifest_template": {
+    "template_only": true,
+    "sample_id": null,
+    "prompt_id": null,
+    "english_source_text": null,
+    "prompt_version": "phase52-v1",
+    "signed_language": "bfi",
+    "language_verification_status": "pending",
+    "contributor_reference": null,
+    "take_number": null,
+    "original_video_filename": null,
+    "original_source_url": null,
+    "dataset_revision": null,
+    "source_sha256": null,
+    "file_bytes": null,
+    "recording_date": null,
+    "recording_duration_ms": null,
+    "natural_signing_duration_ms": null,
+    "signing_start_ms": null,
+    "signing_end_ms": null,
+    "licence_reference": null,
+    "licence_text_sha256": null,
+    "consent_reference": null,
+    "privacy_lawful_basis_reference": null,
+    "rights_review_reference": null,
+    "semantic_review_status": "pending",
+    "semantic_review_reference": null,
+    "motion_quality_status": "pending",
+    "motion_review_reference": null,
+    "raw_motion_reference": null,
+    "processed_motion_reference": null,
+    "training_eligibility": false,
+    "distribution_eligibility": false,
+    "eligibility_reasons": [
+      "No recording supplied",
+      "Rights review pending",
+      "Linguistic review pending"
+    ],
+    "application_import_status": "not_imported"
+  },
+  "metadata_evidence_root": "artifacts/translation/phase52/",
+  "metadata_evidence": [
+    {
+      "name": "corpus-open",
+      "url": "https://bslcorpusproject.org/cava/open-access-data/",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:48.970900+00:00",
+      "http_status": 200,
+      "final_url": "https://bslcorpusproject.org/cava/open-access-data/",
+      "path": "evidence\\corpus-open.source",
+      "bytes": 79537,
+      "sha256": "0fdbaabc33ce698a6010b943ec26a5a6dae651fe4aec4b82013f41e6d41e8879",
+      "content_type": "text/html; charset=UTF-8",
+      "complete": true,
+      "elapsed_seconds": 1.148466
+    },
+    {
+      "name": "corpus-cava",
+      "url": "https://bslcorpusproject.org/cava/",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:50.525561+00:00",
+      "http_status": 200,
+      "final_url": "https://bslcorpusproject.org/cava/",
+      "path": "evidence\\corpus-cava.source",
+      "bytes": 81545,
+      "sha256": "17c646cf17df5d96a97841ce91b342fb25691db9fa5149d9adeaf4b6358b4e9f",
+      "content_type": "text/html; charset=UTF-8",
+      "complete": true,
+      "elapsed_seconds": 0.352489
+    },
+    {
+      "name": "corpus-library",
+      "url": "https://www.ucl.ac.uk/library/collections/digital-collections/ucl-departmental-and-research-data-collections/bslcp-repository",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:51.279302+00:00",
+      "http_status": 200,
+      "final_url": "https://www.ucl.ac.uk/library/collections/digital-collections/ucl-departmental-and-research-data-collections/bslcp-repository",
+      "path": "evidence\\corpus-library.source",
+      "bytes": 80373,
+      "sha256": "05b494f9d1f31bd00d0abacbb494b2abea6ced6ce9d26807831fb2867406d09f",
+      "content_type": "text/html; charset=UTF-8",
+      "complete": true,
+      "elapsed_seconds": 1.218916
+    },
+    {
+      "name": "dictasign-home",
+      "url": "https://www.sign-lang.uni-hamburg.de/dicta-sign/",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:52.899058+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/dicta-sign/",
+      "path": "evidence\\dictasign-home.source",
+      "bytes": 2609,
+      "sha256": "ba67fe1d42a0549909ce4c9aa48eee40ffdef50911035e646e573425dc3fa139",
+      "content_type": "text/html",
+      "complete": true,
+      "elapsed_seconds": 0.377139
+    },
+    {
+      "name": "dictasign-bsl-task",
+      "url": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/bsl/task_wrappers/t1s1.html",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:53.677755+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/bsl/task_wrappers/t1s1.html",
+      "path": "evidence\\dictasign-bsl-task.source",
+      "bytes": 2588,
+      "sha256": "1eb35cbfad349bcbc64c68caa6497b67648b3feb63a80ec65ebcf81a9811724f",
+      "content_type": "text/html",
+      "complete": true,
+      "elapsed_seconds": 0.26247
+    },
+    {
+      "name": "easier-official-project",
+      "url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:56.891061+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/",
+      "path": "evidence\\easier-official-project.source",
+      "bytes": 4334,
+      "sha256": "aa1e97afbde685803157bff87f89bae2f2c1c94f521defb6670bde03287fb466",
+      "content_type": "text/html",
+      "complete": true,
+      "elapsed_seconds": 0.26562
+    },
+    {
+      "name": "easier-v4",
+      "url": "https://www.fdr.uni-hamburg.de/record/14190",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:57.557334+00:00",
+      "http_status": 200,
+      "final_url": "https://www.fdr.uni-hamburg.de/record/14190",
+      "path": "evidence\\easier-v4.source",
+      "bytes": 63238,
+      "sha256": "742278e36b37f4122092f68903ecf1556fa7cbcc2bc658c87b7f677a45e8ee77",
+      "content_type": "text/html; charset=utf-8",
+      "complete": true,
+      "elapsed_seconds": 0.671596
+    },
+    {
+      "name": "easier-v3",
+      "url": "https://www.fdr.uni-hamburg.de/record/13872",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:58.630570+00:00",
+      "http_status": 200,
+      "final_url": "https://www.fdr.uni-hamburg.de/record/13872",
+      "path": "evidence\\easier-v3.source",
+      "bytes": 61848,
+      "sha256": "41c7adb4569f4f926563971bc222dae59d66a3d9a52a2a711c69913bd4d37898",
+      "content_type": "text/html; charset=utf-8",
+      "complete": true,
+      "elapsed_seconds": 0.946963
+    },
+    {
+      "name": "nvsign-release-check",
+      "url": "https://cogvis-cvssp.github.io/papers/signrefine/",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:59.978665+00:00",
+      "http_status": 200,
+      "final_url": "https://cogvis-cvssp.github.io/papers/signrefine/",
+      "path": "evidence\\nvsign-release-check.source",
+      "bytes": 49727,
+      "sha256": "4c00ddbdc68986c84b2d5270a685e978ac1457b95fd991d62154f796f2e41d7e",
+      "content_type": "text/html; charset=utf-8",
+      "complete": true,
+      "elapsed_seconds": 0.58343
+    },
+    {
+      "name": "lothian-project-paper",
+      "url": "https://reference-global.com/article/10.5334/johd.25?tab=article",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:00.963520+00:00",
+      "http_status": 200,
+      "final_url": "https://reference-global.com/article/10.5334/johd.25?tab=article",
+      "path": "evidence\\lothian-project-paper.source",
+      "bytes": 438607,
+      "sha256": "fa815365668b1278532a11de309409babf37cd29473edb4ecdbe89aa2b6dce69",
+      "content_type": "text/html; charset=utf-8",
+      "complete": true,
+      "elapsed_seconds": 0.906611
+    },
+    {
+      "name": "performer-rights",
+      "url": "https://www.gov.uk/government/publications/performers-rights/performers-rights",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:02.271836+00:00",
+      "http_status": 200,
+      "final_url": "https://www.gov.uk/government/publications/performers-rights/performers-rights",
+      "path": "evidence\\performer-rights.source",
+      "bytes": 77126,
+      "sha256": "52c4a6a41a9d611d12aa20c2e6bfd10932f62d07ce4f45375efd7704159253f3",
+      "content_type": "text/html; charset=utf-8",
+      "complete": true,
+      "elapsed_seconds": 0.501179
+    },
+    {
+      "name": "cc-by-sa-4",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:03.852538+00:00",
+      "http_status": 200,
+      "final_url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "path": "evidence\\cc-by-sa-4.source",
+      "bytes": 52403,
+      "sha256": "90c4db6769d059f7c42902c51ce3a8f91784b488642d63b752060054df7a21d3",
+      "content_type": "text/html",
+      "complete": true,
+      "elapsed_seconds": 0.69804
+    },
+    {
+      "name": "corpus-glasgow-narrative",
+      "url": "https://ucl.primo.exlibrisgroup.com/primaws/rest/pub/pnxs?vid=44UCL_INST%3AUCL_VU2&q=title%2Cexact%2CG1n&scope=browse_search&offset=0&limit=3&lang=en&isCDSearch=true",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:04.952189+00:00",
+      "http_status": 200,
+      "final_url": "https://ucl.primo.exlibrisgroup.com/primaws/rest/pub/pnxs?vid=44UCL_INST%3AUCL_VU2&q=title%2Cexact%2CG1n&scope=browse_search&offset=0&limit=3&lang=en&isCDSearch=true",
+      "path": "evidence\\corpus-glasgow-narrative.source",
+      "bytes": 4491,
+      "sha256": "77d2a845f34352eda7e8a37a949b17f1ab06fbbabe98a0ced9adc73cec19e0ec",
+      "content_type": "application/json;charset=UTF-8",
+      "complete": true,
+      "elapsed_seconds": 0.584798
+    },
+    {
+      "name": "corpus-open-eaf",
+      "url": "https://ucl.primo.exlibrisgroup.com/primaws/rest/pub/pnxs?vid=44UCL_INST%3AUCL_VU2&q=any%2Ccontains%2Ceaf%2CAND%3Bany%2Ccontains%2Cnarrative&scope=browse_search&offset=0&limit=3&lang=en&isCDSearch=true",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:05.938463+00:00",
+      "http_status": 200,
+      "final_url": "https://ucl.primo.exlibrisgroup.com/primaws/rest/pub/pnxs?vid=44UCL_INST%3AUCL_VU2&q=any%2Ccontains%2Ceaf%2CAND%3Bany%2Ccontains%2Cnarrative&scope=browse_search&offset=0&limit=3&lang=en&isCDSearch=true",
+      "path": "evidence\\corpus-open-eaf.source",
+      "bytes": 568,
+      "sha256": "b17a30018f12a15c0aa5098de5d285b24a98b19982ec467a688a06a8301add0a",
+      "content_type": "application/json;charset=UTF-8",
+      "complete": true,
+      "elapsed_seconds": 0.51241
+    },
+    {
+      "name": "easier-download",
+      "url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/download.html",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:54.931062+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/download.html",
+      "path": "evidence\\easier-download.source",
+      "bytes": 8656,
+      "sha256": "4b1ceeb2d0c89e2762dcf41c8e0aa12277d95b75e8fb3176fa36fa98ab7bc64c",
+      "content_type": "text/html",
+      "complete": true,
+      "elapsed_seconds": 0.590265
+    },
+    {
+      "name": "easier-credit",
+      "url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/credit.html",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:55.922364+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/credit.html",
+      "path": "evidence\\easier-credit.source",
+      "bytes": 12984,
+      "sha256": "eaac9bc10270475feaf04795477d75bce6ec9ac675af9af93bca1f2eeeb14d84",
+      "content_type": "text/html",
+      "complete": true,
+      "elapsed_seconds": 0.357148
+    },
+    {
+      "name": "easier-browse-bfi",
+      "url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/index_bsl.html",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:58.963098+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/index_bsl.html",
+      "path": "evidence\\easier-browse-bfi.source",
+      "bytes": 97605,
+      "sha256": "2134f74f98c50598cb7e3877f0187fe7b89443eb347d3b652a4a5ec73bd3857e",
+      "content_type": "text/html",
+      "complete": true,
+      "elapsed_seconds": 0.477076
+    },
+    {
+      "name": "lothian-official-record",
+      "url": "https://datashare.ed.ac.uk/items/1af232b7-d511-4cc0-9bbc-96d6fae75aee",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:59.841138+00:00",
+      "http_status": 200,
+      "final_url": "https://datashare.ed.ac.uk/items/1af232b7-d511-4cc0-9bbc-96d6fae75aee",
+      "path": "evidence\\lothian-official-record.source",
+      "bytes": 562527,
+      "sha256": "649d08f94098408cac9ec183defd0024f66ca1efb6370b560f36766fc1d5c55b",
+      "content_type": "text/html; charset=utf-8",
+      "complete": true,
+      "elapsed_seconds": 1.841619
+    },
+    {
+      "name": "dictasign-catalogue",
+      "url": "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/dictasign.html",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:44:02.084197+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/dictasign.html",
+      "path": "evidence\\dictasign-catalogue.source",
+      "bytes": 16316,
+      "sha256": "687176b39dd78e6a459ed63d45a0687af21880a5db3e46d7feab5fbbeeb05417",
+      "content_type": "text/html",
+      "complete": true,
+      "elapsed_seconds": 0.341732
+    },
+    {
+      "name": "lothian-readme",
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/06df0a91-0e99-4161-8a59-efd9594b83cf/content",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:44:56.800748+00:00",
+      "http_status": 200,
+      "final_url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/06df0a91-0e99-4161-8a59-efd9594b83cf/content",
+      "path": "evidence\\lothian-readme.source",
+      "bytes": 2450,
+      "sha256": "a26cc991b636d1db53272dcab9866934a8659f369fafa1697019d7ea47345699",
+      "content_type": "text/plain;charset=UTF-8",
+      "complete": true,
+      "elapsed_seconds": 0.40683
+    },
+    {
+      "name": "lothian-file-license",
+      "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/dac833b9-c43a-45f0-b7f8-762a353e025b/content",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:44:57.609199+00:00",
+      "http_status": 200,
+      "final_url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/dac833b9-c43a-45f0-b7f8-762a353e025b/content",
+      "path": "evidence\\lothian-file-license.source",
+      "bytes": 17416,
+      "sha256": "b34e17103bfb246f2549fc82a279e6ba28834e0cb42f76a92efc14b72e3a3723",
+      "content_type": "text/plain;charset=UTF-8",
+      "complete": true,
+      "elapsed_seconds": 0.314071
+    }
+  ],
+  "failed_or_not_retained_requests": [
+    {
+      "name": "dictasign-bsl-annotations",
+      "url": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/bsl/transcripts/t1s1.html",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:54.341033+00:00",
+      "error": "HTTPError",
+      "detail": "HTTP Error 404: Not Found",
+      "complete": false,
+      "http_status": 404,
+      "elapsed_seconds": 1.403964
+    },
+    {
+      "name": "dictasign-translation-example",
+      "url": "https://www.sign-lang.uni-hamburg.de/dicta-sign/portal/bsl/subtitles/translations-b-t1s1-a.vtt",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:42:56.146319+00:00",
+      "error": "HTTPError",
+      "detail": "HTTP Error 404: Not Found",
+      "complete": false,
+      "http_status": 404,
+      "elapsed_seconds": 0.343046
+    },
+    {
+      "name": "ico-consent",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/how-should-we-obtain-record-and-manage-consent/",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:03.174483+00:00",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden",
+      "complete": false,
+      "http_status": 403,
+      "elapsed_seconds": 0.276706
+    },
+    {
+      "name": "easier-id-bfi",
+      "url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/static/tab/sign_wordnet_id_bfi.tab",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:56.681383+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/static/tab/sign_wordnet_id_bfi.tab",
+      "error": "ValueError",
+      "detail": "Unexpected document type",
+      "complete": false,
+      "elapsed_seconds": 0.323823
+    },
+    {
+      "name": "easier-gloss-bfi",
+      "url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/static/tab/sign_wordnet_gloss_bfi.tab",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:57.406493+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/static/tab/sign_wordnet_gloss_bfi.tab",
+      "error": "ValueError",
+      "detail": "Unexpected document type",
+      "complete": false,
+      "elapsed_seconds": 0.338381
+    },
+    {
+      "name": "easier-video-bfi",
+      "url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/static/tab/sign_wordnet_video_bfi.tab",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:43:58.146851+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sign-lang.uni-hamburg.de/easier/sign-wordnet/static/tab/sign_wordnet_video_bfi.tab",
+      "error": "ValueError",
+      "detail": "Unexpected document type",
+      "complete": false,
+      "elapsed_seconds": 0.41459
+    },
+    {
+      "name": "ico-consent-overview",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:44:02.827692+00:00",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden",
+      "complete": false,
+      "http_status": 403,
+      "elapsed_seconds": 0.246753
+    },
+    {
+      "name": "ico-lawful-basis",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/when-is-consent-appropriate/",
+      "method": "GET",
+      "retrieved_utc": "2026-12-09T14:44:58.324499+00:00",
+      "error": "HTTPError",
+      "detail": "HTTP Error 403: Forbidden",
+      "complete": false,
+      "http_status": 403,
+      "elapsed_seconds": 0.2673
+    }
+  ],
+  "heldout_benchmark": {
+    "path": "artifacts/translation/phase50/academic-benchmark.txt",
+    "sha256": "118e2f967bbb799ce8ce58ac4e26508a95c86ab71c9c10fc9ec6ae963ae4b586",
+    "included_in_phrasebank": false
+  },
+  "motion_extraction_executed": false,
+  "phrase_retrieval_executed": false,
+  "render_executed": false,
+  "training_authorised_in_phase52": false,
+  "next_required_human_inputs": [
+    "Legally reviewed completed college agreement and privacy notice",
+    "Actual qualified BSL contributor and independent reviewer",
+    "Original unaltered BSL recordings and take log",
+    "Exact-file rights/participant/contract review and semantic review"
+  ]
+}

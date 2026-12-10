@@ -1,0 +1,304 @@
+{
+  "date": "2026-12-08",
+  "code_commit": "916402d0ecd6322fb4a9e5f513229a94a57bf4b6",
+  "checkpoint_revision": "b907f25f9bb9f5a0adcaf131a23a155dc471d9a8",
+  "dataset_revision": "9fe7e04ef59204c787cd6094c747f889efff6ba0",
+  "code_and_cards_only": true,
+  "payloads_downloaded": false,
+  "files": [
+    {
+      "path": "DATA.md",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/DATA.md",
+      "bytes": 3874,
+      "sha256": "bd26f64571898aa7c91ef04116e37ded13745021f212cc5cf1966cad4dd46f2f"
+    },
+    {
+      "path": "Dockerfile",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/Dockerfile",
+      "bytes": 1208,
+      "sha256": "5d7ecc1f392401e4f86b5fe646db59d0988329fd60d4158089f22dca94883adc"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/LICENSE",
+      "bytes": 11370,
+      "sha256": "bc6d6a3d889f7903697ce227681544e4cf16677110332584749b4062d1cc463d"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/README.md",
+      "bytes": 12512,
+      "sha256": "54f73cfd3b1a8bc6d3333899863998c42e812957f6aed7e214068051313f8899"
+    },
+    {
+      "path": "VISUALIZATION.md",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/VISUALIZATION.md",
+      "bytes": 3199,
+      "sha256": "de1fe12d0204da1ed5d4d893c11673701e719705635dbbca4c5755805897cd9f"
+    },
+    {
+      "path": "basic_utils.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/basic_utils.py",
+      "bytes": 5252,
+      "sha256": "8126368dd687e5cb22f1c02cb566a8478aa85ccbdfb5fffc461e667ec7c9ee3b"
+    },
+    {
+      "path": "classifier_free.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/classifier_free.py",
+      "bytes": 1107,
+      "sha256": "3ad82f2ca3e2513771b71c8e673345eaa544809a855de4d6a45ea48c7166cae2"
+    },
+    {
+      "path": "configs/data_v2/body.yaml",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/configs/data_v2/body.yaml",
+      "bytes": 478,
+      "sha256": "1b94f19c0428590c7de5308f19a91e569c6cf72823073f0479b34f51e593f44e"
+    },
+    {
+      "path": "configs/data_v2/common/inference.yaml",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/configs/data_v2/common/inference.yaml",
+      "bytes": 1333,
+      "sha256": "c0ffaf8b4364d94bdb58e999e3030d46428987504481063411dca14b14a5fe5a"
+    },
+    {
+      "path": "configs/data_v2/common/train.yaml",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/configs/data_v2/common/train.yaml",
+      "bytes": 1343,
+      "sha256": "564f28af80ddb8cac698f50eccee8b199ac47bf27e4f94d1051a7eb02fee6c5b"
+    },
+    {
+      "path": "configs/data_v2/face.yaml",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/configs/data_v2/face.yaml",
+      "bytes": 478,
+      "sha256": "cc6a9b1ff6e3106c4095fb42073a22e34f1da003aea3ecb2907df099a5cc031d"
+    },
+    {
+      "path": "configs/data_v2/full.yaml",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/configs/data_v2/full.yaml",
+      "bytes": 478,
+      "sha256": "ae583628dc0260e49d1b5f55d9515e6e490340c7c404876e758fe00125db2045"
+    },
+    {
+      "path": "configs/data_v2/hand.yaml",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/configs/data_v2/hand.yaml",
+      "bytes": 478,
+      "sha256": "89eb6e0a8803388951b11825aeaa856e6dc583c0ac1ca20a6036461ece87188b"
+    },
+    {
+      "path": "configs/data_v2/splits/split.yaml",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/configs/data_v2/splits/split.yaml",
+      "bytes": 496,
+      "sha256": "ab1aac9633d393d9543c1f1288e4b52964c4145b43b2c3cb68d052d9b20fff37"
+    },
+    {
+      "path": "configs/default.yaml",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/configs/default.yaml",
+      "bytes": 217,
+      "sha256": "5b05454a154d7aa0e9734164e6bcf0a704edda9459becc40f4d113bee452b605"
+    },
+    {
+      "path": "environment.yml",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/environment.yml",
+      "bytes": 726,
+      "sha256": "230ac59d98326291f6036e2960e703b06c5c18a793eef01115db4bd45a0ed08f"
+    },
+    {
+      "path": "fast/README.md",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/fast/README.md",
+      "bytes": 4254,
+      "sha256": "83d46e1515998899cc573336623c8cb626102fd2fc76be28511c6a8fab3cb15b"
+    },
+    {
+      "path": "fast/segment.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/fast/segment.py",
+      "bytes": 4907,
+      "sha256": "845fbcba73c81e45dbb162095aeb2d502a4c0517b2196cacb01184d746801966"
+    },
+    {
+      "path": "fast/visualize.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/fast/visualize.py",
+      "bytes": 8602,
+      "sha256": "bdc9fa376ecc3de45e4f96216d21f55450e2ece1b00f639abe20d1cb5f7bfc9b"
+    },
+    {
+      "path": "flow_train_util.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/flow_train_util.py",
+      "bytes": 14790,
+      "sha256": "48fb869bc5e4a6ac59e15e37499be28e9ccbca6c45015896496b153afa033a86"
+    },
+    {
+      "path": "requirements.txt",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/requirements.txt",
+      "bytes": 790,
+      "sha256": "142ce49dea46323f66b9f17581972a119f3fa0a06d6d9000c5fa287dfe4556e2"
+    },
+    {
+      "path": "sample.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/sample.py",
+      "bytes": 8272,
+      "sha256": "a919f5853c4335a5e0dfa0a62095b59efb6cbdb1c52b2244cf3d2c98420c4514"
+    },
+    {
+      "path": "sample_all.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/sample_all.py",
+      "bytes": 2196,
+      "sha256": "39fd4e5c1e761815dc334d27a56d0e8b296d677b2996e93a60628e202983b612"
+    },
+    {
+      "path": "signspark/__init__.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "signspark/helper.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/helper.py",
+      "bytes": 2114,
+      "sha256": "666cdea8746d51f64ced5ce5f037eb747a79d7d09734d8d379e6c1fa49970eae"
+    },
+    {
+      "path": "signspark/keyframes.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/keyframes.py",
+      "bytes": 1205,
+      "sha256": "7868ebf42fed4a7f7b0bad31160033d6b40430c85bee2f7c045e7293bfe797f6"
+    },
+    {
+      "path": "signspark/pose_datasets_lmdb.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/pose_datasets_lmdb.py",
+      "bytes": 14261,
+      "sha256": "440cd965409898a44f365567b0e0990fd133908c70a7bc39513703e189a81092"
+    },
+    {
+      "path": "signspark/rflow.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/rflow.py",
+      "bytes": 13050,
+      "sha256": "3b124f9b90f316599843788c18a97ccc128634dc7de4eb5abefc4f9146a96ae5"
+    },
+    {
+      "path": "signspark/sampling_rflow.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/sampling_rflow.py",
+      "bytes": 5781,
+      "sha256": "a5cce9b43e9e53914f7ca9faf7734a280d40d83a194e9298999c5718d1044b62"
+    },
+    {
+      "path": "signspark/unet_model.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/unet_model.py",
+      "bytes": 10668,
+      "sha256": "48ba37234f42851759e1614500763e29702afff835ab60855db7f42e796d999b"
+    },
+    {
+      "path": "signspark/unet_model_large.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/unet_model_large.py",
+      "bytes": 20242,
+      "sha256": "0a4df649d51865463f82416f511e7d5c558407723e39785165a75a9e49bfc52e"
+    },
+    {
+      "path": "signspark/utils/__init__.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "signspark/utils/dist_util.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/utils/dist_util.py",
+      "bytes": 1968,
+      "sha256": "4344635f5e5df592d57ec1c7a01bbdecec46ac9341ccaa07f17dc08d37bb1916"
+    },
+    {
+      "path": "signspark/utils/logger.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/utils/logger.py",
+      "bytes": 14117,
+      "sha256": "8578916247c4edcdb42d48fb46ff96da2bf9f41d8ddfd885e85a75fd8178a34b"
+    },
+    {
+      "path": "signspark/utils/nn.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/signspark/utils/nn.py",
+      "bytes": 2840,
+      "sha256": "6a9574b1930a1cd53a132354e252f47b563257c6269b3d991bb187a165a99370"
+    },
+    {
+      "path": "tools/download_data.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/tools/download_data.py",
+      "bytes": 1609,
+      "sha256": "174b82279cf1734a60b1936a24c616ba510a9307a1e5bca8280c538022875088"
+    },
+    {
+      "path": "tools/download_models.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/tools/download_models.py",
+      "bytes": 1067,
+      "sha256": "9a17457f2e5e125582fa31ddb0a438928fd88759af64b2a30c9087b9bada93dd"
+    },
+    {
+      "path": "tools/inspect_lmdb.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/tools/inspect_lmdb.py",
+      "bytes": 1846,
+      "sha256": "ddbb801a50c875e0759c116c813e1ed1b52e8c15c2869c103cb0166bc6f9c4cc"
+    },
+    {
+      "path": "tools/visualize.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/tools/visualize.py",
+      "bytes": 11615,
+      "sha256": "2a7af5a5cab4fea70e2bfec7e39ed6edddc78aabbc314631ffe5128ae577d0a1"
+    },
+    {
+      "path": "train.py",
+      "url": "https://raw.githubusercontent.com/JianHe0628/SignSparK/916402d0ecd6322fb4a9e5f513229a94a57bf4b6/train.py",
+      "bytes": 4365,
+      "sha256": "b507822998ed00c64a1eba964ab75338edeaf1270fd2ea64d7dbb50e52797662"
+    },
+    {
+      "path": "checkpoint-card.md",
+      "url": "https://huggingface.co/LionelLow/SignSparK/raw/b907f25f9bb9f5a0adcaf131a23a155dc471d9a8/README.md",
+      "bytes": 1729,
+      "sha256": "91293f6f3afac910bd143bef0ac15b87c35f9443992a1a7610282537531dd9f8"
+    },
+    {
+      "path": "dataset-card.md",
+      "url": "https://huggingface.co/datasets/LionelLow/SignSparK_data/raw/9fe7e04ef59204c787cd6094c747f889efff6ba0/README.md",
+      "bytes": 2492,
+      "sha256": "d3cf1b962d78f86eaf56b8541151e92e16484c898fd7648a9a02d88d4f45b27c"
+    }
+  ],
+  "checkpoints": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size": 1519
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "97caf22a2825d2feb3e1d16e53cbda62c73201c3",
+      "size": 1729
+    },
+    {
+      "rfilename": "body/ema_0.9999_200000.pt",
+      "blobId": "e142d45daec628400184fdd0e9c81d579942dedd",
+      "size": 5580532361,
+      "lfs": {
+        "sha256": "bf95bb02802b1c46f40afb4424f8f521be6c8641ad8acfe406a666b463e3a380",
+        "size": 5580532361,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "face/ema_0.9999_200000.pt",
+      "blobId": "5e9d406e9a4a817fac3f9ef9064c8988950a752f",
+      "size": 5580376713,
+      "lfs": {
+        "sha256": "841e6ce5c929b142ad8ea3cc152fa67f57e7a8841954bf068df42a5d986ead53",
+        "size": 5580376713,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "hand/ema_0.9999_200000.pt",
+      "blobId": "ae712f62469e1d12bd48b200e7ecc6175e7e2e7a",
+      "size": 5581699849,
+      "lfs": {
+        "sha256": "5bb8e407ba2c106a22c3b0c16fd1b0fc0f412a58d235143325fdb67efe5916c2",
+        "size": 5581699849,
+        "pointerSize": 135
+      }
+    }
+  ]
+}
