@@ -3,15 +3,13 @@
 import json
 from pathlib import Path
 
-from studio.phase31_cli import verify_sources
 from studio.pipeline import MediaRunner, probe
 from studio.storage import atomic_json, digest, private_path
 
 from .encoding import preview_command
 from .filters import filter_motion
+from .modes import processing_mode
 from .providers import provider
-from .quality import diagnostics
-from .retarget import constraints
 from .schema import LABEL, config, validate
 
 APPROVED_NATIVE_SHA = "e6efa0de2ae91b9539489583b39cc83e4d0431fd99da10b5fd4f06ac1a2bbe1e"
@@ -27,7 +25,33 @@ def process(
     raw_fixture=None,
     render=True,
     expected_rig=None,
+    mode="avatar",
+    context=None,
+    normalise_motion=False,
 ):
+    mode = processing_mode(mode)
+    if normalise_motion and mode == "avatar":
+        raise ValueError("Normalised observations are independent of avatar reproduction")
+    if mode != "avatar":
+        from .independent import process_independent
+
+        return process_independent(
+            source,
+            directory,
+            options,
+            mode=mode,
+            context=context,
+            cancelled=cancelled,
+            heartbeat=heartbeat,
+            raw_fixture=raw_fixture,
+            normalise_motion=normalise_motion,
+        )
+    # The historical avatar path and defaults remain explicit, including render=False GLBs.
+    from studio.phase31_cli import verify_sources
+
+    from .quality import diagnostics
+    from .retarget import constraints
+
     options = config(options)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)

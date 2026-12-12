@@ -1,5 +1,196 @@
 # Development status
 
+## Phase 5.4 normalisation implemented; human pilot pending decision details — 2026-12-12
+
+Recorded the developer's report of verbal agreement by the Kent Business College project
+manager, accurately labelled reported internal verbal agreement. Actual approver name/
+authority, approval date/scope, performer/data-processing findings, access and retention are
+not supplied. A bundled clarification is pending; no written approval, reviewer or rights
+finding invented. Existing evidence-backed review/import commands were not invoked and no
+operational permission was granted. All five originals (3,896,724 bytes) remain hash-verified
+and unchanged. Human extractions/normalised files/comparisons remain **zero**; no archive
+download, new model, upload, training or original-signer likeness reproduction occurred.
+
+Optional `extract_motion --normalise` adds canonical body/hand lengths, relative body
+movement, observed head/palm axes, direction quaternions, signing-location references,
+available expression coefficients and original clocks/masks/confidence. The source face
+mesh/face-matrix translation are omitted from the reduced file, not overwritten in raw data.
+Unreachable canonical arms remain missing with signing targets retained. This does not
+guarantee anonymity or preservation of every BSL distinction/contact. Defaults and the
+separate MakeHuman path are preserved; no new model/migration/dependency/infrastructure.
+New outputs reuse live owner/hash/privacy/derivative gates and independent visual/export
+permissions; normalisation cannot be selected as avatar mode. Private phase54 batch namespace
+supports existing verified resume, fingerprints and revocation.
+
+**432 Python tests passed in 27.58 s**, including 17 new normalisation/permission/CLI cases;
+**34 frontend tests passed**, TypeScript/Vite build succeeded with the existing chunk-size
+warning. Ruff (repository and explicit research/helper files), pip, Django and migration
+dry-run checks passed. Tests use isolated storage/SQLite; no live PostgreSQL/Compose
+integration was rerun because infrastructure is unchanged. Initial focused run of 35 passed;
+early line-length/fixture-import lint and baseline-helper mistakes were corrected.
+
+Actual offline CPU software smoke used mathematical geometry on generated non-person
+footage, without human/model/avatar/database/credential mounts, network none, existing
+capture image only. Four MP4s fully decoded at 25 frames each; maximum preview PTS error 0 ms.
+Canonical transform plus benchmark took 0.133220 s; 1,100 measured bones, maximum fixed-length
+error 3.33e-16, hand-direction error 1.21e-6 degrees, fitted wrist error 0, 50 arms fitted.
+These are synthetic geometric invariants, not human inference or BSL accuracy. A real
+comparison frame was inspected. Non-fatal font-cache warnings retained. Docker initially
+stopped; sandbox launch/API failed, host-context launch/access succeeded. No BSL service
+was started; the temporary container removed itself. Docker Desktop was stopped afterward
+to restore initial state, without deleting containers/volumes or issuing MongoDB-specific
+commands. Historical source evidence, motions, model pins and native avatar preserved.
+
+Requested report/manifests and local pending-human/synthetic-only gallery are under
+`artifacts/translation/phase54/`, with root report/manifest copies for project navigation.
+See [PHASE54_RESULTS.md](PHASE54_RESULTS.md). Ortega's exact BSL archive bytes/hash are
+recorded for the next separate acquisition decision; first 10 processing additionally waits
+for exact-file review and a successful five-file pilot. No broad source research performed.
+
+## Phase 5.3.2 independent motion pipeline - 2026-12-10
+
+**Architectural separation implemented; acquired human recordings still blocked.** Explicit
+`extract`, `visualise` and legacy-default `avatar` modes reuse existing file-specific owner/
+hash/evidence/terms/privacy checks and the unchanged 17-category permission schema. Extract
+needs storage/research/privacy/motion/derived-storage only; visualise adds visualisation;
+avatar additionally needs retargeting and the independent avatar grant. Training/commercial/
+production approval is not required for an otherwise scoped private extraction. No operational
+grant, human reviewer/basis, dataset permission change or human extraction occurred.
+
+Added guarded `extract_motion` one-file/small-batch CLI using existing LectureAuthorisation,
+without a new model, avatar FK requirement or frontend. Per-file source checks, active owner,
+private UUID attempts, progress, failure isolation, duplicate aliases, resume fingerprints,
+output hashes, review provenance and live revocation/read/export checks are implemented.
+Existing CaptureSession API/Celery stays avatar mode; native appearance and full workflow
+remain protected. Legacy render=False is not reused as extraction-only behaviour.
+
+Independent capture directly accepts bounded native MP4/WebM. Source PTS/frame indexes and
+the complete timestamp list are retained; the API's rounded detector clock is separate.
+Silent 33-ms frame skipping removed; unsupported frame count/timing fails rather than clips.
+Raw detector JSON is preserved separately from masked raw and filtered observations. Missing
+data/confidence remains explicit, interpolation disabled by default, accuracy null. Independent
+VFR overlay/skeleton generation has no Blender/GLB/avatar dependency; caption padding keeps
+the original face area visible. No heavy dependency/model or infrastructure changes.
+
+**78 focused tests passed in 10.35 s** (19 new, 57 existing capture/retarget, two review-command
+tests). Repository/scoped Ruff, Django/pip checks and migration dry-run passed; no migration
+detected. Initial helper lint issues corrected. No unrelated full suite/frontend rebuild or new
+full avatar render repeated. Existing avatar tests and permission boundaries passed.
+
+Actual offline CPU smoke used an original generated 24-frame rectangle/timecode WebM with
+33/67-ms PTS, no person, no human media/credentials/avatar mounts, network none, existing image/
+models, and isolated in-memory test permissions only. Mode A inference 6.5897 s / 3.6421 FPS;
+Mode B inference 5.2399 s / 4.5803 FPS, including startup. Sampled peak RSS 293,326,848 /
+294,047,744 bytes; these negative-case figures are not human-signing throughput. All detected
+channels missing as expected; no anatomical/linguistic accuracy claimed. Two VFR preview MP4s
+fully decoded, 24 frames each, observed PTS error 0.0 ms. Duplicate/resume reused outputs with
+no extra command. No Blender/GLB created. Separate original mathematical landmark drawing
+fixture is explicitly synthetic, not inferred from the background or human BSL. Visual check
+found/fixed an overlaid caption obscuring the upper frame; final caption is outside the image.
+All earlier test attempts retained; canonical evidence is phase532/runtime-verified.
+
+Created [results](PHASE532_RESULTS.md), [architecture](MOTION_EXTRACTION_ARCHITECTURE.md),
+[operator checklist](BSL_OPERATOR_DECISION_CHECKLIST.md), and private software-proof gallery/
+receipts/reproduction script under `artifacts/translation/phase532/`. Ten incomplete templates
+and a source-only human batch example are pending; original five WebM hashes/evidence unchanged.
+Mode A can now be reviewed without avatar/training/production/likeness approval. Ortega's
+754,701,846-byte BSL archive/hash is preserved in a separate pending acquisition/processing
+handoff; no BSL/DGS ZIP downloaded, 234 CSV concepts are not validated sentence pairs.
+
+Only four necessary existing capture/provider files plus this status were intentionally
+modified; no prior reports, source manifests, permission records, avatar/model bytes or Compose
+changes. No project services started/stopped; temporary offline containers removed themselves.
+Stop after software separation and the exact remaining human decision; no human acceptance.
+
+## Phase 5.3.1 scoped operator review - 2026-12-10
+
+**Decision package prepared; prior extraction hold preserved.** Read Phase 5.3 reports,
+complete manifest, receipt/gallery, five pending reviews, existing licensing/provenance and
+the actual permission import/capture implementations. Rehashed five originals: **3,896,724
+bytes**, matching recorded source sizes/SHA-1/SHA-256 and own-work/CC BY 4.0 declarations.
+All **56 retained public-response hashes** verified; all five old permission drafts remain
+unknown with null reviewer/date. No operational approvals or database grants issued.
+
+[Operator review](BSL_OPERATOR_REVIEW.md) separates the five-file local technical scope A
+from private generic-avatar scope B, future training/distribution/deployment and actual
+likeness. It records actual evidence and remaining performer/privacy/controller/basis/access/
+retention decisions, without a universal AI-specific consent requirement. CC BY-compatible
+copyright uses are distinguished from absent operational review. Ten new incomplete
+per-file review/capture templates and a pending human decision record are under
+`artifacts/translation/phase531/`; old evidence/templates are unchanged.
+
+Actual code requires storage/research/privacy plus motion/retarget/derivative/visualisation
+and an audited avatar for capture. Training/commercial/production media permissions are not
+capture prerequisites. The queued pipeline renders avatars; even `render=False` creates
+GLBs. A-only approval cannot authorise that existing job while B remains unresolved.
+This coupling is documented, not bypassed or redesigned. Commands are supplied for an
+authorised operator to record genuine evidence and the actual uploaded MP4 hash/owner;
+no WebM-to-MP4 conversion or review/queue command was run against project data.
+
+Separate OSF acquisition C and processing D reviews prepared from existing official
+video-component CC BY 4.0 and remote BSL archive v1 size/hash. Existing CSV re-read:
+234 distinct concepts and BSL filename references, no motion coordinates or sentence pairs.
+No BSL/DGS archive downloaded; actual ZIP video count remains unknown. Scope A/B does not
+authorise OSF collection use. No new dataset research or media acquisition.
+
+Created [results](PHASE531_RESULTS.md), [operator decision](BSL_OPERATOR_REVIEW.md) and
+[benchmark](BSL_MOTION_BENCHMARK.json), whose run list is empty. No detector metrics, raw/
+processed motion, overlays, skeletons, avatar output or training fabricated or executed.
+**11 focused permission tests passed in 2.22 s** (isolated fixtures only); JSON/template/link
+and source integrity checks passed. No unrelated regression/frontend/infrastructure checks
+repeated. Current preservation baseline: 874 files; only this status entry intentionally
+updated. No services started, application/gate/schema/model/avatar changes or contact with
+third parties. Stop for the actual documented human decision; see phase531 receipts.
+
+## Phase 5.3 open-video acquisition and motion inventory - 2026-12-10
+
+**Five genuine BSL lexical videos acquired and verified; motion extraction blocked by
+operator review.** The user confirmed no documented review and explicitly kept extraction
+pending. No automatic grant, training, detector, skeleton, overlay or avatar reproduction.
+Seven requested source families inspected; the two Commons categories contain 45 entries,
+with 46 candidates including Welsh winter. Five individual CC BY 4.0 own-work number videos
+acquired (concepts 1, 2, 3, 12, 19): **3,896,724 bytes / 10.566 seconds / 312 decoded source
+frames**, five unique SHA-256 values, published SHA-1/size verified. Source frames are not
+motion frames. Actual PTS preserved; nominal 30 fps has measured endpoint rates 29.4444-29.5545
+and 33-66 ms intervals. All originals 1280x720, silent, full FFmpeg decode passed.
+
+OSF Seed Concepts is a video-specific CC BY 4.0 component: official BSL ZIP v1 is listed as
+754,701,846 bytes with published hash; not downloaded or locally ZIP-verified. DGS kept
+separate. Official 24,237-byte CSV actually parsed: 234 distinct concepts/BSL filenames;
+hs/loc/mov are categorical cross-language comparisons, not trajectories. No participant
+ratings acquired. Five acquired lexical labels, zero approximate sentence alignments and
+zero independently reviewed English-BSL pairs. Media budget remains 5 GiB.
+
+Edinburgh's specific five-link Open.Ed grant is CC BY 4.0; five published original-download
+URLs returned 404 to HEAD, no original/captions acquired. Original Welsh/UDHR/Scottish
+publisher CC BY options corroborated separately from pending/historical Commons reviews.
+Scottish licence excludes personal data/third-party rights/identity and has endorsement
+limits; not UK Parliamentlive policy. Heritage hyperlink explicitly CC BY 4.0, underlying
+archival rights/delivery unresolved. No TLS/access bypass, view-only token use, broad inventory
+repeat or bulk collection download. Initial Commons 429 stopped acquisition; delayed retry
+completed three remaining clips with five-second spacing.
+
+Created only the three principal deliverables: [results](PHASE53_RESULTS.md),
+[source/motion manifest](BSL_SOURCE_AND_MOTION_MANIFEST.json),
+[motion results](FIRST_REAL_MOTION_EXTRACTION_RESULTS.md). Supporting source receipts,
+helpers/tests and original-frame review gallery are under `artifacts/translation/phase53/`;
+actual originals, CSV/index and pending per-file rights reviews are private under
+`datasets/open-bsl/phase53/`. Existing 17-category permission and exact-file capture workflows
+preserved; neither review command invoked, no production database permissions changed.
+Copyright scope and operational review are distinct; no universal AI-specific consent rule.
+
+Actual checks: **396 project Python tests passed in 20.55 s; 15 focused tests passed in
+0.69 s; 34 frontend tests passed; frontend build passed** (existing large-chunk advisory).
+Repository/helper Ruff, pip check and Django check passed. Initial helper closure/long-line/
+explicit-zip lint findings corrected. Preservation baseline contains 678 current files;
+only this development-status entry is intentionally changed. All nine BSL services remain
+exited. Started existing Docker Desktop only for offline FFmpeg; shutdown guard left the
+engine active because unrelated `mongodb` was running. No other container stopped, no
+infrastructure redesign, ML installation, model download or avatar changes.
+
+Preferred real-motion outcome not achieved. Exact-source operator review is the next
+prerequisite; no contributor recruitment is required for this already-acquired review set.
+
 ## Phase 5.2 commercial data acquisition pilot - 2026-12-09
 
 **Outcome B: contributor recording package ready; no genuine BSL media acquired.** Closed

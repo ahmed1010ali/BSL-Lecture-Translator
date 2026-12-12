@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
@@ -66,8 +67,10 @@ def extract(source):
     )["frames"]
     rows = timestamps
     timestamps = [float(f["best_effort_timestamp_time"]) * 1000 for f in rows]
-    if not timestamps or len(timestamps) > 7200:
+    if not 2 <= len(timestamps) <= 1801 or any(not math.isfinite(t) for t in timestamps):
         raise ValueError("Invalid bounded video timestamps")
+    if any(b <= a for a, b in zip(timestamps, timestamps[1:], strict=False)):
+        raise ValueError("Source timestamps must increase")
     origin = timestamps[0]
     base, vision = mp.tasks.BaseOptions, mp.tasks.vision
     mode = vision.RunningMode.VIDEO
@@ -101,14 +104,15 @@ def extract(source):
                 )
             ) as face,
         ):
-            for timestamp in timestamps:
+            for frame_index, timestamp in enumerate(timestamps):
                 ok, image = video.read()
                 if not ok:
                     raise ValueError("Video decode ended before recorded PTS list")
-                time = round(timestamp - origin)
-                if time - previous < 33:
-                    continue
-                if time > 60000 or len(frames) >= 1801:
+                relative = timestamp - origin
+                time = round(relative)
+                if time <= previous:
+                    raise ValueError("Source PTS cannot map to increasing detector milliseconds")
+                if relative > 60000 or len(frames) >= 1801:
                     raise ValueError("Video exceeds short capture limit")
                 previous = time
                 height, width = image.shape[:2]
@@ -123,7 +127,9 @@ def extract(source):
                     face.detect_for_video(rgb, time),
                 )
                 frame = {
-                    "time_ms": time,
+                    "time_ms": relative,
+                    "detector_time_ms": time,
+                    "source_frame_index": frame_index,
                     "source_pts_ms": timestamp,
                     "body": None,
                     "left_hand": None,
@@ -209,7 +215,10 @@ def extract(source):
         "coordinates": "image-normalised; separate camera-world metres; unmirrored",
         "source_sha256": digest(source),
         "source_start_pts_ms": origin,
-        "input_mirroring":"No pixel flip applied; original camera/producer mirroring not inferred",
+        "source_timestamps_ms": timestamps,
+        "source_frame_count": len(timestamps),
+        "processed_frame_count": len(frames),
+        "input_mirroring": "No pixel flip applied; original camera/producer mirroring not inferred",
         "duration_ms": round(
             timestamps[-1]
             - origin
@@ -223,7 +232,7 @@ def extract(source):
         if rows[-1].get("pkt_duration_time")
         else "last observed frame interval estimate",
         "timestamp_quantisation_max_error_ms": max(
-            abs(f["time_ms"] - (f["source_pts_ms"] - origin)) for f in frames
+            abs(f["detector_time_ms"] - (f["source_pts_ms"] - origin)) for f in frames
         ),
         "provider": {
             "name": "mediapipe_tasks",

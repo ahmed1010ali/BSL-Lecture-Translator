@@ -1,0 +1,58 @@
+{
+  "schema": "motion-normalisation-benchmark/1",
+  "date": "2026-12-12",
+  "status": "human_runs_pending",
+  "human_runs": [],
+  "synthetic_geometry_only": {
+    "origin": "synthetic_test",
+    "frames": 25,
+    "max_timestamp_change_ms": 0,
+    "measured_bones": 1100,
+    "max_canonical_bone_length_error": 3.3306690738754696e-16,
+    "max_hand_direction_error_deg": 1.2074182697257333e-06,
+    "max_fitted_wrist_target_error": 0.0,
+    "arm_fit_counts": {
+      "fitted": 50,
+      "missing_observation": 0,
+      "unreachable_or_degenerate": 0
+    },
+    "expression_coefficients_unchanged": true,
+    "anatomical_accuracy": null,
+    "linguistic_accuracy": null,
+    "anonymisation_guaranteed": false,
+    "validated_bsl": false,
+    "wall_seconds": 0.1332201640000008
+  },
+  "synthetic_previews": {
+    "overlay": {
+      "frames": 25,
+      "max_pts_error_ms": 0.0,
+      "full_decode_passed": true,
+      "sha256": "26139fcd11ea19e6e9523083f27d24c8e9305b2e072ce96f1c04d3f1b250b798",
+      "bytes": 30763
+    },
+    "skeleton": {
+      "frames": 25,
+      "max_pts_error_ms": 0.0,
+      "full_decode_passed": true,
+      "sha256": "753e956e14b04228f048a1574f27c11dd953d3146edbad73d93144531588d836",
+      "bytes": 23065
+    },
+    "normalised-skeleton": {
+      "frames": 25,
+      "max_pts_error_ms": 0.0,
+      "full_decode_passed": true,
+      "sha256": "2d01ab32ddd9118ae034d65f564bf1447c077754960dce0427a8b4992f07b637",
+      "bytes": 27119
+    },
+    "motion-comparison": {
+      "frames": 25,
+      "max_pts_error_ms": 0.0,
+      "full_decode_passed": true,
+      "sha256": "f0301df8694d8191996b2ea1ed9884ec46c8f97de9a0435f65be38e337e78480",
+      "bytes": 79463
+    }
+  },
+  "receipt": "artifacts/translation/phase54/synthetic-runtime-20261212T095914798Z/runtime-receipt.json",
+  "note": "Mathematical representation invariants and actual encoding/decoding only. No human inference, anatomical or BSL correctness measured."
+}

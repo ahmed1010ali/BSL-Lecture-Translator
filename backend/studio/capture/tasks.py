@@ -105,6 +105,7 @@ def run_capture(self, session_id, job_id):
             cancelled=cancelled,
             heartbeat=heartbeat,
             expected_rig=session.avatar.manifest.get("rig_source"),
+            mode="avatar",
         )
         if cancelled():
             raise InterruptedRender("cancelled")
